@@ -1,0 +1,930 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\hypersetup{pdftitle={Kirkwood--Dirac positivity for the Fourier pair on second-countable locally compact abelian groups},pdfauthor={Jad Nasser}}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+
+\newcommand{\Ghat}{\widehat G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\VKDr}{V_{\mathrm{KDr}}}
+\newcommand{\Epure}{\mathcal E^{\mathrm{pure}}_{\mathrm{KD+}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pinch}{\mathcal P}
+
+\title{Kirkwood--Dirac positivity for the Fourier pair on second-countable
+locally compact abelian groups:\\ the real-span equality and the chain
+condition on compact open subgroups}
+\author{Jad Nasser}
+\date{{\small Theorems A--C proved 29 November 2026 (A, B formally verified 1 December).\\ Theorem D proved and formally verified 3 December 2026.\\ Manuscript revised 10 December 2026.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a Hausdorff second-countable locally compact abelian group and
+consider the Kirkwood--Dirac (KD) quasiprobability associated with the position
+and Fourier bases of $L^2(G)$. Spriet conjectured that equation (11) of
+arXiv:2507.23628v3 always holds, and that equation (12) holds when the compact
+open subgroups of $G$ are totally ordered. We prove both in the following
+precise forms. (A) Without further hypotheses on $G$, the
+Hilbert--Schmidt-closed real linear span of the pure KD-positive projectors is
+exactly the space of self-adjoint Hilbert--Schmidt operators with real KD
+distribution. (B) If the family of \emph{all} compact open subgroups of $G$ is
+totally ordered by inclusion, every KD-positive density operator is a
+trace-norm limit of finite convex combinations of pure KD-positive states. For
+(B) we also prove that, whenever $G$ has a compact open subgroup, equality of
+the KD-positive states with the closed convex hull of the pure ones is
+equivalent to the same equality on every finite section $V/U$ of compact open
+subgroups $U\subseteq V$. We also prove the converse of (B): if two compact
+open subgroups of $G$ are incomparable, some KD-positive density operator lies
+outside that closed convex hull, so equation (12) holds exactly when the
+compact open subgroups form a chain. This equivalence is not new. The finite
+classification behind it is claimed, with a computer-assisted step, in an
+unrefereed note of Fable \& Astra led by Bruneton, and its transfer to locally
+compact abelian groups is in a preprint of He (Zenodo, 3 December 2026), which
+also states (A) and (B) with written proofs; the present work was obtained
+independently of that preprint. For the converse we give a closed-form separator
+on each prime-pair section other than the Klein four-group, use the known state
+of De Bi\`evre, Langrenez and Radchenko on the Klein four-group, and formally
+verify the resulting general proof. Theorems A, B and the converse are formally verified
+in Lean~4 with Mathlib. The formal theorems carry no hypotheses beyond those
+stated here and depend only on the standard axioms; every published input
+their proofs use, including the case without compact open subgroups and the
+finite results of De Bi\`evre, Langrenez and Radchenko, is proved in the
+formalization rather than assumed.
+\end{abstract}
+
+\section{Introduction and statements}
+
+Fix Haar measures $dx$ on $G$ and $d\chi$ on $\Ghat$ in Plancherel duality,
+with $\widehat f(\chi)=\int_G f(x)\overline{\chi(x)}\,dx$. Write
+$T_tf(x)=f(x-t)$, $M_\eta f(x)=\eta(x)f(x)$ and $W(t,\eta)=M_\eta T_t$. The
+dual group is written multiplicatively. Let $\K=\K(G)$ denote the family of
+compact open subgroups of $G$, and for a closed subgroup $U$ let
+$U^\perp=\{\chi\in\Ghat:\chi|_U=1\}$.
+
+For a Hilbert--Schmidt operator $A$ with kernel $k_A$, Spriet's KD density is
+the partial Plancherel transform
+\begin{equation}\label{eq:KD}
+D_A(x,\chi)=\int_G k_A(x,y)\,\chi(y-x)\,dy ,
+\end{equation}
+interpreted in $L^2(G\times\Ghat)$, so that $\|D_A\|_2=\|A\|_2$. Reality and
+nonnegativity of $D_A$ are almost-everywhere conditions. ``Pure'' always means
+a rank-one projector onto a unit vector of $L^2(G)$. Spriet also considers
+generalized pure states built from Haar measures on closed subgroups; only the
+compact open subgroups give normalizable vectors, and only those are used here.
+In the formalization, $D_A$ is defined as the partial Plancherel transform of
+the conjugated kernel row, followed by conjugation and the phase
+$\overline{\chi(x)}$ (\nolinkurl{fourierKD_rows}). For integrable rows,
+\nolinkurl{partialFourier_integrable_rows} recovers the ordinary integral
+$\overline{\chi(x)}\int_G k_A(x,y)\chi(y)\,dy$. General rows use the
+$L^2$ extension in \eqref{eq:KD}.
+
+Let $\VKDr(G)$ be the real space of self-adjoint Hilbert--Schmidt operators
+with real KD distribution, $\Epure(G)$ the set of pure KD-positive projectors,
+$E(G)$ the set of KD-positive density operators, and $C(G)$ the trace-norm
+closed convex hull of $\Epure(G)$.
+
+\begin{theorem}[Spriet's equation (11), unrestricted]\label{thm:A}
+For every Hausdorff second-countable locally compact abelian group $G$,
+\[
+\VKDr(G)=\overline{\operatorname{span}_{\mathbb R}\Epure(G)}^{\,\|\cdot\|_2}.
+\]
+\end{theorem}
+
+\begin{theorem}[Sufficiency in Spriet's equation (12)]\label{thm:B}
+Let $G$ be a Hausdorff second-countable locally compact abelian group such that
+$\K(G)$ is totally ordered by inclusion (this includes the empty and singleton
+cases). Then $E(G)=C(G)$.
+\end{theorem}
+
+\begin{theorem}[Finite-section criterion]\label{thm:C}
+If $G$ admits a compact open subgroup, then
+\[
+E(G)=C(G)\iff E(V/U)=C(V/U)\ \text{for all compact open }U\subseteq V,
+\]
+where the finite group $V/U$ carries its own Fourier KD structure.
+\end{theorem}
+
+\begin{theorem}[Necessity in Spriet's equation (12)]\label{thm:D}
+Let $G$ be a Hausdorff second-countable locally compact abelian group with two
+compact open subgroups neither of which contains the other. Then
+$E(G)\neq C(G)$: some KD-positive density operator lies outside the trace-norm
+closed convex hull of the pure KD-positive states. Together with
+Theorem~\ref{thm:B},
+\[
+E(G)=C(G)\iff \K(G)\ \text{is totally ordered by inclusion.}
+\]
+\end{theorem}
+
+\paragraph{Scope.} Theorem~\ref{thm:A} is stated in Spriet's paper as a
+conjecture (``We conjecture that [equation (11)] is always true'') for the
+class above, with closure in Hilbert--Schmidt norm and real (possibly negative)
+coefficients; it carries no chain hypothesis. Equation (12) concerns convex
+mixtures and the trace norm. Spriet conjectures that total order of the compact
+open subgroups is sufficient for it, and adds only that ``it might also be
+necessary''. Theorem~\ref{thm:B} is the conjectured sufficiency (``if'')
+direction. The hypothesis concerns the \emph{entire} family $\K(G)$. Merely choosing
+some nested sequence of compact open subgroups in an arbitrary $G$ would weaken
+the hypothesis and make the assertion false: for instance $G=C_2\times C_2$
+violates $E=C$ \cite{DLR}. Theorem~\ref{thm:D} is the necessity (``only if'')
+direction, which Spriet mentioned only as a possibility. \textbf{The statement
+of Theorem~\ref{thm:D} is not new}; the paragraph on concurrent and prior work
+below and Remark~\ref{rem:converse} say what was public before this paper and
+what is added here.
+
+\paragraph{Published inputs.} From \cite{Spr} we use Lemma~2.1 (isometric
+extension of the characteristic function $X_A(g,\chi)=\Tr(AW(g,\chi))$ to the
+Hilbert--Schmidt class), Lemma~4.1 (a self-adjoint $A$ is KD-real iff $X_A$
+vanishes a.e.\ outside $S=\{(g,\chi):\chi(g)=1\}$), Theorem~4.1 (identification
+of the normalized pure KD-positive vectors), and Theorem~1.2 (the case
+$\K(G)=\varnothing$). From \cite{DLR} we use Theorem~3.1 (finite pure vectors),
+Theorem~4.1 (finite real-span equality for every finite abelian group), and
+Theorem~6.1 (finite convex-hull equality for nontrivial cyclic groups of
+prime-power order). For Theorem~\ref{thm:D} we use, from \cite{DLR}, the
+four-dimensional state and observable of \S7.2, Eq.~(7.5), for the group
+$C_2\times C_2$, and from \cite{Bru} the reduction of the finite problem to
+sections $C_p\times C_q$ (its Theorem~2 and Corollary~3) and the four-cycle
+structure of its Theorem~4. In the Lean formalization (Section~\ref{sec:lean})
+none of these inputs is assumed: the parts of them that the proofs need are
+proved there.
+
+\paragraph{Prior special cases.} Spriet proved both equalities for compact
+connected groups, and observed that the conclusion dualizes to discrete
+torsion-free groups \cite[\S4.4]{Spr}. The finite cases are due to De
+Bi\`evre, Langrenez and Radchenko \cite{DLR}; Xu treated finite cyclic
+dimensions for the span question \cite{Xu}. The self-ambiguity function of a
+normalized compact-open indicator is known to be the indicator of
+$U\times U^\perp$ \cite{Nic}. Earlier finite results for the discrete Fourier
+transform include \cite{LAD}. Yang et al.\ proved finite hull equality for $p^2$
+and suggested it for $pq$ \cite{YYGWC}; the $C_6$ example of \cite{DLR}
+already refutes the latter suggestion. Further finite results cover cyclic
+prime powers \cite{CYZ} and multiqubit counterexamples \cite{Thio}.
+None of these results is claimed here.
+
+\paragraph{Concurrent and prior work.} A preprint of He \cite{He}, deposited on
+Zenodo on 3 December 2026, states Theorem~\ref{thm:A} (its Theorem~2) and
+Theorems~\ref{thm:B} and~\ref{thm:C} (its Theorem~1) for the same class of
+groups, with written proofs that also proceed by compression to finite sections
+of compact open subgroups. It deduces the converse of Theorem~\ref{thm:B}
+conditionally on the finite classification of \cite{Bru}. That classification
+(\cite{Bru}, Theorem~1: for a nontrivial finite abelian group, $E=C$ exactly when the
+group is cyclic of prime-power order) is an unrefereed research note of
+23 November 2026 whose prime-pair step is computer-assisted (interval
+arithmetic, with six pairs treated separately). The equivalence in
+Theorem~\ref{thm:D} was therefore stated publicly before this paper, and we
+make no claim to it. Our contributions to Theorem~\ref{thm:D} are an explicit
+separating density for each prime pair other than $(2,2)$
+(Proposition~\ref{prop:prime}), which uses no interval arithmetic and no
+numerically found states and is a new proof of \cite[Thm.~4]{Bru}, not a new
+theorem; and a formal proof of the whole equivalence. The present work was
+carried out independently and without knowledge of \cite{He}; the proof of
+Theorem~\ref{thm:D} uses the ideas of \cite{Bru} named above. We have not
+checked the proofs in \cite{He}. It contains no formal verification, and we
+know of no other machine-checked proof of these statements.
+
+\section{Conventions and the pure states}\label{sec:conv}
+
+By \cite[Thm.~4.1]{Spr} the normalized pure KD-positive projectors, indexed by
+$U\in\K$, $a\in G$ and $b\in\Ghat$, are
+\begin{equation}\label{eq:pure}
+P_{U,a,b}=|\psi_{U,a,b}\rangle\langle\psi_{U,a,b}|,\qquad
+\psi_{U,a,b}(x)=\mu(U)^{-1/2}\,b(x)\,\one_{a+U}(x).
+\end{equation}
+For compact open $L$, orthogonality gives $\widehat{\one_L}=\mu(L)\one_{L^\perp}$,
+so $\widehat\mu(L^\perp)=1/\mu(L)$. If $\K(G)=\varnothing$, then
+\cite[Thm.~1.2]{Spr} gives $\VKDr=\{0\}$ and there are no pure KD-positive
+projectors; the real span of the empty family is $\{0\}$ and
+$E(G)=C(G)=\varnothing$. This proves Theorems~\ref{thm:A} and \ref{thm:B} in
+that case. Henceforth fix one $K\in\K$.
+
+For $W=M_bT_a$, substitution in \eqref{eq:KD} gives
+$D_{WAW^*}(x,\chi)=D_A(x-a,\chi b^{-1})$.
+
+\section{Proof of Theorem~\ref{thm:A}: compact rectangles}\label{sec:A1}
+
+\subsection{The incidence set up to Haar-null sets}
+Both $G$ and $\Ghat$ are second countable and $\sigma$-compact, so their Haar
+measures are $\sigma$-finite. Every compact open subset is a finite union of
+members of a fixed countable basis, so $\K$ is countable. Put
+\[
+A_0=\bigcup_{V\in\K}V,\qquad B_0=\bigcup_{V\in\K}V^\perp,\qquad
+R=\bigcup_{U\in\K}U\times U^\perp .
+\]
+These sets are open. Annihilator duality maps compact open subgroups of $G$
+bijectively onto those of $\Ghat$. An element $g$ lies in $A_0$ exactly when its
+cyclic subgroup has compact closure, since every compact subgroup $L$ lies in
+the compact open subgroup $K+L$; dually for $B_0$.
+
+\begin{lemma}[Covering lemma]\label{lem:cover}
+$R\subseteq S$, and $S\setminus R$ has product Haar measure zero.
+\end{lemma}
+\begin{proof}
+For fixed $g$, the fiber of $S$ is the closed subgroup
+$g^\perp=\langle g\rangle^\perp$ of $\Ghat$. A closed subgroup of positive Haar
+measure is open by the Steinhaus theorem. If $g^\perp$ is open, its annihilator
+$\overline{\langle g\rangle}$ is compact, being dual to a discrete quotient.
+Hence for every $g\notin A_0$ the fiber has measure zero, and Tonelli applied
+to the Borel set $S\cap((G\setminus A_0)\times\Ghat)$ gives product measure
+zero. Interchanging the factors gives product measure zero for
+$S\cap(G\times(\Ghat\setminus B_0))$: outside these exceptions $\ker\chi$ is
+open, and $\chi\in B_0$ exactly when $\chi$ annihilates some compact open
+subgroup (for the converse intersect the open, closed kernel with $K$).
+
+Now let $(g,\chi)\in S\cap(A_0\times B_0)$ and choose $V\in\K$ containing $g$.
+Then $U=V\cap\ker\chi$ is compact open, contains $g$, and $\chi\in U^\perp$.
+Thus $R=S\cap(A_0\times B_0)$ exactly, which proves the lemma. Each use of
+Tonelli concerns a measurable set of pairs; no continuity of $X_A$ or choice of
+point values is used.
+\end{proof}
+
+\begin{remark}
+Equivalently, write $C=G^\circ$, which lies in every $V\in\K$ and equals
+$V^\circ$. A character trivial on $C$ restricts on $V$ to a character of the
+profinite group $V/C$, which has finite image; hence $V\cap\ker\chi$ is open.
+\end{remark}
+
+\subsection{Fourier coefficients on one rectangle}
+Write $z=(g,\chi)$, $z^{-1}=(-g,\chi^{-1})$ and $R_U=U\times U^\perp$. The
+Weyl commutator gives $W(z)^*=\overline{\chi(g)}W(z^{-1})$, hence
+\begin{equation}\label{eq:adj}
+X_{A^*}(z)=\chi(g)\,\overline{X_A(z^{-1})}
+\end{equation}
+(conjugate $\Tr(W(z)^*A)$ for trace-class $A$, then use Hilbert--Schmidt
+density). If $A\in\VKDr$ and $F=X_A$, then $F(z^{-1})=\overline{F(z)}$ a.e.\
+on $S$.
+
+For a pure projector the trace is a vector matrix coefficient:
+\begin{equation}\label{eq:rect}
+\begin{aligned}
+X_{P_{U,a,b}}(g,\chi)
+&=\frac1{\mu(U)}\int \one_{a+U}(x)\one_{a+U}(x-g)\,
+\overline{b(x)}\chi(x)b(x-g)\,dx\\
+&=\one_{R_U}(g,\chi)\,\chi(a)\overline{b(g)} .
+\end{aligned}
+\end{equation}
+The spatial overlap forces $g\in U$, and averaging $\chi(x)$ over $a+U$ forces
+$\chi\in U^\perp$. As $a,b$ vary, the factors
+$\theta_{a,b}(g,\chi)=\chi(a)\overline{b(g)}$ run through all characters of
+$R_U$: every character of $U$ extends to $G$, and every character of $U^\perp$
+extends to $\Ghat$ and is evaluation at some $a\in G$ by biduality. Haar
+measure restricted to $R_U$ is a probability measure, and its distinct
+characters form an orthonormal basis of $L^2(R_U)$.
+
+If $h\in L^2(R_U)$ satisfies $h(z^{-1})=\overline{h(z)}$, let $c_\theta$
+denote its Fourier coefficient at $\theta$. Haar invariance under inversion gives
+\begin{equation}\label{eq:real}
+\overline{c_\theta}=\int_{R_U}\theta(z)\overline{h(z)}\,dz
+=\int_{R_U}\theta(w^{-1})h(w)\,dw=c_\theta .
+\end{equation}
+Thus real multiples of the functions in \eqref{eq:rect} suffice for the Fourier
+expansion of any such $h$ extended by zero.
+
+\subsection{From the cover to the whole space}
+Enumerate the distinct rectangles $R_1,R_2,\ldots$ (finitely or countably many)
+and put $E_j=R_j\setminus\bigcup_{i<j}R_i$. Each $E_j$ is measurable and
+inversion invariant. For $F=X_A$ with $A\in\VKDr$, the restrictions
+$h_j=\one_{E_j}F$, regarded as functions on $R_j$ extended by zero, satisfy
+\eqref{eq:real}. Lemma~\ref{lem:cover} and \cite[Lemma~4.1]{Spr} give
+$F=\sum_jh_j$ in $L^2$, with $\sum_j\|h_j\|_2^2=\|F\|_2^2$. Given a tolerance,
+discard a tail of small norm and approximate each of the finitely many retained
+pieces by a finite Fourier sum on its whole rectangle, with total error below
+the remaining tolerance. Expansion on a whole rectangle may put mass back on an
+earlier piece; the triangle inequality for these finitely many errors accounts
+for this. By \eqref{eq:rect} and reality of all coefficients, finite real
+combinations of the $X_{P_{U,a,b}}$ converge to $F$, and the isometry of $X$
+gives convergence in Hilbert--Schmidt norm.
+
+For the reverse inclusion, self-adjointness is closed in Hilbert--Schmidt norm,
+and so is reality of $D_A$, by the KD isometry and closedness of the real
+subspace of $L^2$. All generators lie in $\VKDr$. This proves
+Theorem~\ref{thm:A}. \qed
+
+\section{A second proof of Theorem~\ref{thm:A}: finite blocks}\label{sec:A2}
+
+This argument uses the finite real-span theorem \cite[Thm.~4.1]{DLR} and only
+the two Tonelli bounds of Lemma~\ref{lem:cover} ($X_A=0$ a.e.\ off
+$A_0\times B_0$); it does not use the rectangle cover or the Fourier synthesis
+of Section~\ref{sec:A1}.
+
+\paragraph{Finite compression.} Take compact open $U\subseteq V$, put
+$F_0=V/U$, $u=\mu(U)$, $v=\mu(V)$, $N=v/u$, and let
+$J:\ell^2(F_0)\to L^2(G)$ be the isometry $Je_r=u^{-1/2}\one_{r+U}$ (counting
+measure on $F_0$). Its range consists of functions supported on $V$ and
+invariant under translation by $U$. For $B=J^*AJ$ the finite KD mass at
+$r\in F_0$, $\gamma\in\widehat{F_0}$ is
+\begin{equation}\label{eq:cellA}
+q_B(r,\gamma)=\frac1N\sum_{s\in F_0}B_{rs}\,\gamma(s-r)
+=\int_{r+U}\int_{\tilde\gamma V^\perp}D_A(x,\chi)\,d\chi\,dx ,
+\end{equation}
+where $\tilde\gamma\in U^\perp$ lifts $\gamma$. Indeed the integral of
+$\chi(y-x)$ over the frequency coset is $v^{-1}\tilde\gamma(y-x)\one_V(y-x)$;
+within the spatial cell this restricts $y$ to $V$; on $s+U$ the character
+factor is $\gamma(s-r)$; and the cell-pair integral of $k_A$ is $uB_{rs}$.
+The identity holds first for compactly supported continuous kernels by Fubini
+and then by Hilbert--Schmidt density, since the cell has finite measure $1/N$.
+(This is a short consequence of \cite[eqs.~(22),~(39)]{Spr}.)
+
+For self-adjoint KD-real $A$, \eqref{eq:cellA} gives a self-adjoint matrix with
+real finite KD table; the same holds for each Weyl translate of the block, since
+conjugation by $M_bT_a$ translates $D_A$. By \cite[Thm.~4.1]{DLR} each such
+compressed matrix is a finite real combination of finite pure KD-positive
+projectors. A finite pure vector is, up to phase,
+$|L|^{-1/2}\gamma_0(r)\one_{r_0+L}(r)$ for $L\le V/U$; it lifts by $J$ to
+$\mu(H)^{-1/2}\tilde\gamma_0(x)\one_{r_0+H}(x)$, where $H$ is the preimage of
+$L$ in $V$ and $\mu(H)=u|L|$. This is one of the vectors \eqref{eq:pure}, and
+Weyl translates preserve that property.
+
+\paragraph{Pinching.} The position projections $\one_{a+V}$ and the frequency
+projections onto $bU^\perp$ commute (the latter are averages of $b(s)T_s$ over
+$U$ with probability Haar measure). Their products $P_{a,b}$, indexed by
+$G/V$ and $\Ghat/U^\perp$, form a countable orthogonal resolution of $I$ and are
+the Weyl translates of $JJ^*$. Define
+\begin{equation}\label{eq:pinchA}
+\Pinch_{U,V}A=\sum_{a,b}P_{a,b}AP_{a,b}
+=\int_{U\times V^\perp}W(s,\zeta)\,A\,W(s,\zeta)^*\,dm(s,\zeta),
+\end{equation}
+with $dm$ Haar probability. The sum converges in Hilbert--Schmidt norm, since
+the squared norms of all blocks of an orthogonal resolution sum to $\|A\|_2^2$.
+On a rank-one operator $|u\rangle\langle v|$, conjugation replaces the two
+vectors by their strongly continuous Weyl translates. Finite sums are
+therefore continuous in Hilbert--Schmidt norm, and unitary invariance makes
+the approximation by finite-rank operators uniform on the integration group.
+The norm-continuous integrand is integrable on this compact group. On block $(a,b)$
+the integrating operator acts by the character $\zeta(a)\overline{b(s)}$;
+distinct blocks give distinct characters, so averaging removes the
+off-diagonal blocks. The Weyl commutator (multiplier $\eta(s)\overline{\zeta(t)}$
+before integration) and character orthogonality give
+\begin{equation}\label{eq:windowA}
+X_{\Pinch_{U,V}A}(t,\eta)=\one_V(t)\one_{U^\perp}(\eta)X_A(t,\eta),
+\end{equation}
+first for trace-class $A$ and then through the Hilbert--Schmidt isometry.
+
+Enumerate $\K$ as $K_1,K_2,\ldots$ (repeating the last member if finite) and
+set $V_n=K+K_1+\cdots+K_n$, $U_n=K\cap K_1\cap\cdots\cap K_n$. These are
+compact open, $U_n\subseteq V_n$, $V_n\uparrow A_0$ and $U_n^\perp\uparrow B_0$.
+By \eqref{eq:windowA} and dominated convergence,
+$\Pinch_{U_n,V_n}A\to A$ in Hilbert--Schmidt norm for $A\in\VKDr$. Each pinch is
+a Hilbert--Schmidt limit of finite sums of diagonal blocks, each a finite real
+combination of pure KD-positive projectors. This proves Theorem~\ref{thm:A} a
+second way, using all finite quotients $V/U$ (including those with incomparable
+subgroups) and no trace-class assumption on $A$. \qed
+
+\begin{remark}
+The Hilbert--Schmidt setting matters: on $\ell^2(\mathbb Z)$ the diagonal
+operator with entries $1/(1+|j|)$ is KD-real and Hilbert--Schmidt with infinite
+trace. Both proofs work with the $L^2$ characteristic function and never use
+trace continuity.
+\end{remark}
+
+\section{Compression and lifting of KD-positive states}\label{sec:B-comp}
+
+From now on we treat density operators. The inclusion $C(G)\subseteq E(G)$
+holds because trace-norm convergence implies Hilbert--Schmidt convergence, the
+cone of nonnegative real functions is closed in $L^2$, and positivity and unit
+trace are trace-norm closed.
+
+Take $U\subseteq V$ in $\K$ with $u,v,N,F=V/U,J$ as in Section~\ref{sec:A2}.
+Identify $\widehat F=U^\perp/V^\perp$ by restriction. Then
+$P=JJ^*=\one_V\mathsf A_U$, where $\mathsf A_Uf(x)=u^{-1}\int_Uf(x-s)\,ds$ is
+the Fourier projection onto $U^\perp$, which commutes with $\one_V$ since
+$U\subseteq V$. In the finite Fourier basis $N^{-1/2}(\gamma(r))_r$ the KD mass
+$q_B$ of \eqref{eq:cellA} satisfies $\sum_{r,\gamma}q_B(r,\gamma)=\Tr B$, and
+\eqref{eq:cellA} holds for every Hilbert--Schmidt $A$. Changing the lift of
+$\gamma$ leaves the cell unchanged.
+
+Conversely, $k_{JBJ^*}$ equals $B_{rs}/u$ on $(r+U)\times(s+U)$ and vanishes off
+$V^2$, so its KD density vanishes off $V\times U^\perp$ and equals
+$Nq_B(r,\gamma)$ on the cell of \eqref{eq:cellA}. With convolution defined by
+translating to $(x-s,\chi\eta^{-1})$,
+\begin{equation}\label{eq:lift}
+D_{PAP}=\one_{V\times U^\perp}\,(D_A*h_{U,V}),\qquad
+h_{U,V}(s,\eta)=\frac vu\,\one_U(s)\one_{V^\perp}(\eta),
+\end{equation}
+a positive probability kernel. Hence for $\rho\in E(G)$ both the finite and the
+lifted compressions are positive with common trace
+$w=\Tr(\rho P)\in[0,1]$; if $w>0$, dividing by $w$ gives KD-positive states, and
+if $w=0$ both compressions vanish.
+
+Up to phase, a finite pure KD-positive projector $B$ has unit vector
+$|S|^{-1/2}\gamma_0(r)\one_{r_0+S}(r)$ for a subgroup $S\le F$ \cite[Thm.~3.1]{DLR},
+and its lift is
+\begin{equation}\label{eq:liftpure}
+\psi(x)=\mu(H)^{-1/2}\tilde\gamma_0(x)\one_{r_0+H}(x),\qquad
+H=\{x\in V:x+U\in S\}.
+\end{equation}
+The compact open group $H$ has measure $u|S|$; $\widehat\psi$ is supported on
+$\tilde\gamma_0H^\perp$, and the phases in the pure KD density cancel there,
+leaving $\one_{r_0+H}(x)\one_{\tilde\gamma_0H^\perp}(\chi)$. So every lifted
+finite pure state is a pure KD-positive state of $G$, as are its Weyl
+translates.
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+\subsection{Finite sections under the chain hypothesis}
+Every subgroup of the finite group $V/U$ has a compact open preimage in $G$, so
+under the chain hypothesis the subgroups of $V/U$ are totally ordered. A finite
+group whose cyclic subgroups are totally ordered is cyclic: among its finitely
+many cyclic subgroups one is largest and contains every element. If its order had two distinct prime divisors, the
+subgroups of those prime orders would be incomparable. Hence $V/U$ is trivial or
+cyclic of prime-power order, and \cite[Thm.~6.1]{DLR} gives
+$E(V/U)=C(V/U)$ in the nontrivial case; the trivial case is one-dimensional. By
+Section~\ref{sec:B-comp}, each nonzero normalized block compression then lies in
+the convex hull of pure KD-positive states of $G$.
+
+\begin{remark}[Why a single centered block is not enough]
+If $V_n\uparrow G$ and $U_n$ decreases through a neighborhood basis of $0$, then
+$P_n=\one_{V_n}\mathsf A_{U_n}\to I$ strongly and $P_n\rho P_n\to\rho$ in trace
+norm. Indeed $P_n$ converges uniformly on each finite-dimensional range,
+and trace-class operators are trace-norm limits of finite-rank operators.
+An example is $G=\mathbb Q_p$ with $V_n=p^{-n}\mathbb Z_p$,
+$U_n=p^n\mathbb Z_p$. But the chain hypothesis supplies neither premise. On
+$\mathbb Z$ the only compact open subgroup is $0$; on the circle it is the
+circle; on $\mathbb T\times\mathbb Z$ it is $\mathbb T\times\{0\}$, and the
+centered projection has rank one. The proof below therefore uses all
+translated blocks.
+\end{remark}
+
+\subsection{Localization of the characteristic function}
+For trace-class $\rho$ let $X_\rho(t,\eta)=\Tr(\rho M_\eta T_t)$. It is
+continuous: matrix coefficients of strongly continuous translations and
+modulations are continuous, and finite-rank approximations converge uniformly.
+Its $L^2$ norm is $\|\rho\|_2$ \cite[Lemma~2.1]{Spr}. For self-adjoint KD-real
+$\rho$, \cite[Lemma~4.1]{Spr} gives $(1-\eta(t))X_\rho(t,\eta)=0$ a.e.; by
+continuity and full support of Haar measure, everywhere.
+
+\begin{lemma}[Localization]\label{lem:loc}
+Assume $\K\neq\varnothing$. If $X_\rho(t,\eta)\neq0$, then $t\in A_0$ and
+$\eta\in B_0$.
+\end{lemma}
+\begin{proof}
+Choose open $O\ni t$, $D\ni\eta$ with $X_\rho\neq0$ on $O\times D$. Every
+$\delta\in D$ satisfies $\delta(t)=1$, so $t$ annihilates the open subgroup
+generated by $DD^{-1}$. The annihilator of an open subgroup is compact, so $t$
+lies in a compact subgroup, and adding $K$ gives a compact open subgroup
+containing $t$. Symmetrically, $\eta$ annihilates the open subgroup generated by
+$O-O$, lies in a compact subgroup of $\Ghat$, and adding $K^\perp$ puts it in
+$B_0$. The argument uses an open set of nonvanishing, available for trace-class
+$\rho$; a single point with $\eta(t)=1$ would not suffice.
+\end{proof}
+
+If a KD-positive state exists then $X_\rho(0,1)=1$, and the same argument shows
+$G$ has a compact open subgroup, consistent with \cite[Thm.~1.2]{Spr}.
+
+\subsection{Recovery using all translated blocks}
+By second countability $A_0,B_0$ are Lindel\"of; take countable covers of $A_0$
+by compact open $L_i$ and of $B_0$ by compact open $H_i^\perp$ (repeat groups
+for a finite cover), and put $V_n=K+L_1+\cdots+L_n$,
+$U_n=K\cap H_1\cap\cdots\cap H_n$. Then $U_n\subseteq K\subseteq V_n$,
+$V_n\uparrow A_0$ and $U_n^\perp\uparrow B_0$. This needs no chain.
+
+For a fixed pair $U\subseteq V$ let $P_{a,b}$ be as in Section~\ref{sec:A2}.
+Each block is $M_bT_aPT_a^*M_b^*$ of rank $N$. The map
+\begin{equation}\label{eq:pinchB}
+\Pinch_{U,V}(\rho)=\sum_{a,b}P_{a,b}\rho P_{a,b}
+=\int_{U\times V^\perp}(M_\zeta T_s)\rho(M_\zeta T_s)^*\,dm(s,\zeta)
+\end{equation}
+gives a positive operator of trace one: the positive block traces sum to
+$\Tr\rho=1$ (indeed $\sum_i\|P_i\rho P_i\|_1=\sum_i\|P_i\sqrt\rho\|_2^2=1$), so
+the sum converges absolutely in trace norm. On block $(a,b)$, $M_\zeta T_s$ acts
+by $\zeta(a)\overline{b(s)}$; distinct index pairs give distinct characters of
+$U\times V^\perp$, so integration kills off-diagonal blocks. The trace-class
+integral exists by trace-norm continuity, first for finite rank and then by
+approximation. As in \eqref{eq:windowA},
+\begin{equation}\label{eq:windowB}
+X_{\Pinch_{U,V}(\rho)}(t,\eta)=\one_V(t)\one_{U^\perp}(\eta)X_\rho(t,\eta).
+\end{equation}
+By Lemma~\ref{lem:loc} and dominated convergence,
+$\Pinch_{U_n,V_n}(\rho)\to\rho$ in Hilbert--Schmidt norm.
+
+\begin{lemma}[Trace-norm upgrade]\label{lem:upgrade}
+If $\sigma_n,\rho$ are density operators and $\|\sigma_n-\rho\|_2\to0$, then
+$\|\sigma_n-\rho\|_1\to0$.
+\end{lemma}
+\begin{proof}
+Choose a finite-rank projection $R$ with $\delta=\Tr((I-R)\rho)$ small. Then
+$\|R(\sigma_n-\rho)R\|_1\to0$ (on the corner,
+$\|\cdot\|_1\le\sqrt{\operatorname{rank}R}\,\|\cdot\|_2$), and
+$\delta_n=\Tr((I-R)\sigma_n)\to\delta$ by the common trace. For a state $\tau$
+with tail trace $d$, factor $R\tau(I-R)=(R\sqrt\tau)(\sqrt\tau(I-R))$; Schatten
+Cauchy--Schwarz bounds its trace norm by $\sqrt{(1-d)d}$, so
+$\|\tau-R\tau R\|_1\le d+2\sqrt d$. Applying this to $\sigma_n$ and $\rho$ bounds
+$\limsup\|\sigma_n-\rho\|_1$ by $2\delta+4\sqrt\delta$; let $\delta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Under the chain hypothesis, \eqref{eq:cellA}, Weyl covariance and the finite
+theorem decompose each normalized nonzero block of \eqref{eq:pinchB} as a finite
+convex combination of pure KD-positive states of $G$. Hence
+$\Pinch_{U_n,V_n}(\rho)$ is a countable convex combination of such states.
+Truncating to finitely many terms and assigning the omitted mass $d$ to one
+retained term costs at most $2d$ in trace norm, so each pinch lies in $C(G)$.
+By Lemma~\ref{lem:upgrade}, $\Pinch_{U_n,V_n}(\rho)\to\rho$ in trace norm, so
+$\rho\in C(G)$. With $C(G)\subseteq E(G)$ and the empty case, $E(G)=C(G)$.
+\end{proof}
+
+\paragraph{Independent argument for the trace-norm limit.} The compact groups
+$D_n=U_n\times V_n^\perp$ decrease to $D_\infty=B_0^\perp\times A_0^\perp$. For
+$(s,\zeta)\in D_\infty$, $\eta(s)\overline{\zeta(t)}=1$ wherever
+$X_\rho(t,\eta)\neq0$, so injectivity of the Hilbert--Schmidt characteristic
+transform gives $(M_\zeta T_s)\rho(M_\zeta T_s)^*=\rho$. The continuous function
+$h(s,\zeta)=\|(M_\zeta T_s)\rho(M_\zeta T_s)^*-\rho\|_1$ vanishes on $D_\infty$,
+and its supremum on $D_n$ tends to $0$: otherwise the nested compact sets
+$D_n\cap\{h\ge\varepsilon\}$ would share a point. (The abstract form of this
+step is the Lean lemma \nolinkurl{eventually_avoids_bad}.) By \eqref{eq:pinchB}
+the trace-norm error of the pinch is at most that supremum. This avoids any
+inference from Hilbert--Schmidt convergence alone.
+
+\section{The finite-section criterion and necessity}\label{sec:C}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Sections~\ref{sec:B}.2--\ref{sec:B}.3 never use the order hypothesis except to
+obtain the finite equality on each $V_n/U_n$, which gives ``$\Leftarrow$''.
+For ``$\Rightarrow$'', lift a finite KD-positive state $B$ to $JBJ^*$ via
+\eqref{eq:lift}. If $E(G)=C(G)$, approximate the lift in trace norm by finite
+mixtures of pure KD-positive projectors and compress with $J^*(\cdot)J$. Every
+compressed projector is positive of rank at most one, hence by
+\eqref{eq:cellA} zero or a positive multiple of a finite pure KD-positive
+state. The compressed approximants converge to $B$ in trace norm by
+contractivity, their traces tend to one, and normalizing gives $B\in C(V/U)$.
+\end{proof}
+
+\subsection{Reduction of Theorem~\ref{thm:D} to pairs of primes}
+Let $H,L\in\K$ be incomparable and put $M_0=H\cap L$, a compact open subgroup.
+The images of $H$ and $L$ in the discrete group $G/M_0$ are finite, nontrivial
+and meet only in the identity. Choose an element of prime order in each, of
+orders $p$ and $q$ (the primes may coincide). The two cyclic groups they
+generate meet trivially, so their sum is isomorphic to $C_p\times C_q$. Its
+preimage $V\subseteq G$ is open, since it contains $M_0$, and compact, since it
+is closed in the compact subgroup $H+L$. Thus $M_0\subseteq V$ are compact open
+with $V/M_0\cong C_p\times C_q$. The equalities $E=C$ on isomorphic finite
+groups are equivalent, so by the implication ``$\Rightarrow$'' of
+Theorem~\ref{thm:C}, Theorem~\ref{thm:D} follows from the next statement.
+Explicitly, if $\rho$ is a KD-positive state of $V/M_0$ outside the closed hull
+and $J$ is the isometry of Section~\ref{sec:A2} for $M_0\subseteq V$, then
+$J\rho J^*\in E(G)\setminus C(G)$.
+
+\begin{proposition}[Pairs of primes]\label{prop:prime}
+For all primes $p,q$, equal or distinct, $E(C_p\times C_q)\neq C(C_p\times C_q)$.
+\end{proposition}
+
+For $p=q=2$ this is \cite[\S7.2]{DLR}, and for all pairs it is
+\cite[Thm.~4]{Bru}; see Remark~\ref{rem:converse}. The proof below gives the
+state and the separating functional in closed form.
+
+\subsection{Prime pairs other than the Klein four-group}
+Let $F=C_p\times C_q$ and $N=pq$. Write positions as $(a,b)$ and characters as
+$(c,d)$, with $(c,d)(a,b)=e^{2\pi i(ac/p+bd/q)}$, and write
+$q_T(a,b,c,d)$ for the finite KD mass \eqref{eq:cellA} of an operator $T$ on
+$\ell^2(F)$. Measuring position or frequency in each coordinate gives four
+orthonormal product bases, labelled by the pairs of variables they fix:
+$ab$, $cb$, $cd$ and $ad$. Their vectors are the pure KD-positive vectors
+of Section~\ref{sec:B-comp} for the subgroups $0$, $C_p\times0$, $F$ and
+$0\times C_q$. The KD mass of the projector that fixes two of the four
+variables is $1/N$ where those two variables take the fixed values and $0$
+elsewhere; the other two variables are then free, and they always range over
+$N$ points. The four pairs form a cycle
+$a$ -- $b$ -- $c$ -- $d$ -- $a$.
+
+\paragraph{A linear functional from four tables.} Put $n_a=n_c=p$ and
+$n_b=n_d=q$. For each edge $e=ij$ of the cycle choose a probability table $P_e$
+on the pairs of values of $(x_i,x_j)$, such that the two tables meeting at a
+variable $i$ have the same marginal $P_i$ there. Define
+\begin{align*}
+w(a,b,c,d)&=\sum_{e=ij}n_in_jP_e(x_i,x_j)-\sum_i n_iP_i(x_i)+1,\\
+L(T)&=\sum_{a,b,c,d}w(a,b,c,d)\,\operatorname{Re}q_T(a,b,c,d).
+\end{align*}
+Then $L$ is real-linear, and on the basis projector fixing the edge $e=ij$ at
+the values $(x_i,x_j)$ it equals $n_in_jP_e(x_i,x_j)$. Indeed $L$ is then the
+average of $w$ over the two free variables, which are independent and uniform.
+The fixed edge contributes $n_in_jP_e(x_i,x_j)$; each adjacent edge contributes
+$n_iP_i(x_i)$, respectively $n_jP_j(x_j)$; the opposite edge contributes $1$;
+and the four one-variable terms average to $n_iP_i(x_i)+n_jP_j(x_j)+2$.
+
+\paragraph{Distinct primes.} Use only the values $0,1$ of each variable. Give
+mass $1/2$ to each of $(0,0),(1,1)$ on the edges $ab$, $cb$, $cd$, and mass
+$1/2$ to each of $(0,1),(1,0)$ on the edge $ad$. All marginals are uniform on
+$\{0,1\}$. The only subgroups of $F$ are $0$, the two factors and $F$, so every
+pure KD-positive projector belongs to one of the four bases \cite[Thm.~3.1]{DLR},
+and $L\ge0$ on all of them. No point $(a,b,c,d)$ has positive table entries on
+all four edges: the first three force $a=b=c=d$, and the fourth forces
+$a\neq d$. Hence every point lies in the KD support of a basis projector on
+which $L=0$.
+
+\paragraph{Equal odd primes.} Let $p=q$ be odd and use all values in
+$\mathbb F_p$. Give mass $1/p$ to each diagonal entry on $ab$, $cb$, $cd$, and
+mass $1/p$ to each entry with $d=a+1$ on $ad$. The marginals are uniform, and
+again no point is positive on all four edges. Here
+$w=p\cdot\#\{\text{edges whose relation holds}\}-3$. The remaining subgroups of
+$F$ are the lines $b=sa$ with $s\neq0$. A pure KD-positive projector for such a
+line has KD mass $1/N$ on $\{b=sa+t\}\times\{c=-sd+u\}$ with $a,d$ free, for
+some $t,u$. The relations $c=b$ and $d=a+1$ each hold with probability $1/p$,
+so
+\[
+L=\#\{a:(1-s)a=t\}+\#\{d:(1+s)d=u\}-1 .
+\]
+Since $p$ is odd, $s=1$ and $s=-1$ do not both hold, so one of the two counts
+equals $1$ and $L\ge0$. Thus $L\ge0$ on every pure KD-positive projector.
+
+\paragraph{The state.} In either case let $C$ be the sum of all projectors of
+the four bases on which $L=0$, let $v=e_{(0,0)}$ be the position vector at the
+origin and $P=|v\rangle\langle v|$. Then $L(P)=N/2$ for distinct primes and
+$L(P)=p$ for equal primes. Put
+\[
+M=(2q-1)\,C-P,\qquad \rho=M/\Tr M .
+\]
+\emph{Positivity.} Let $u_0=e_0\otimes f_0$, where $f_0$ is the constant unit
+vector of $\ell^2(C_q)$; it is the vector of the $ad$ basis with $a=d=0$, and
+$L=0$ on it because $(0,0)$ carries no mass in the $ad$ table. For $b\neq0$
+the position vectors $e_{(0,b)}$ also have $L=0$. Since
+$e_{(0,0)}=\sqrt q\,u_0-\sum_{b\neq0}e_{(0,b)}$, with squared coefficient norm
+$q+(q-1)=2q-1$, the Cauchy--Schwarz inequality gives
+$|\langle v,y\rangle|^2\le(2q-1)\langle y,Cy\rangle$ for every $y$, that is,
+$M\ge0$. \emph{KD positivity.} Every point lies in the support of a projector
+occurring in $C$, so $q_C\ge1/N$ everywhere, while $q_P\le1/N$; hence
+$q_M\ge(2q-2)/N>0$, and $\Tr M=\sum q_M>0$. \emph{Separation.}
+$L(M)=-L(P)<0$. The half-space $\{L\ge0\}$ is closed and convex and contains
+every pure KD-positive state, hence $C(F)$. So $\rho\in E(F)\setminus C(F)$.
+
+\subsection{The Klein four-group}
+For $C_2\times C_2$ we use the state of \cite[\S7.2, Eq.~(7.5)]{DLR} at
+$\lambda=1/20$. In the order $00,01,10,11$ of positions and of characters, with
+$H$ the $4\times4$ character table, let $\rho=R/1600$ and
+\[
+R=\begin{pmatrix}194&-111&-111&32\\-111&986&0&111\\-111&0&226&111\\32&111&111&194\end{pmatrix},
+\qquad
+W=\begin{pmatrix}1&-4&-4&8\\-4&9&0&4\\-4&0&9&4\\8&4&4&1\end{pmatrix},
+\]
+and $D_{ik}=H_{ik}\sum_jW_{ij}H_{jk}$. Then $\rho$ is positive with trace one,
+all sixteen KD masses of $\rho$ are nonnegative, and
+$\sum_{i,k}D_{ik}\,q_\rho(i,k)=48/5>9$. A pure KD-positive projector has KD mass
+$1/4$ on a rectangle of four cells and $0$ elsewhere, and $\sum D_{ik}\le36$
+over every such rectangle, so the same functional is at most $9$ on $C(F)$.
+De Bi\`evre, Langrenez and Radchenko checked the positivity of this state
+numerically; here these finite statements are proved exactly in the
+formalization (Section~\ref{sec:lean}). This completes the proof of
+Proposition~\ref{prop:prime} and of Theorem~\ref{thm:D}.
+
+\begin{remark}[What is and is not new about necessity]\label{rem:converse}
+Published finite counterexamples include $C_6$ and $C_2\times C_2$
+\cite[\S7]{DLR}. The reduction of the finite classification to sections
+$C_p\times C_q$ by subgroups and quotients is \cite[Thm.~2, Cor.~3]{Bru}, and
+the reduction from a locally compact abelian group to finite sections of
+compact open subgroups is also in \cite[Thm.~1]{He}.
+Proposition~\ref{prop:prime} is \cite[Thm.~4]{Bru}, proved there by a CHSH-type
+construction on the same four-cycle, with alternating functions for distinct
+primes and Legendre symbols for equal odd primes, and with computer-assisted
+norm bounds. The tables above follow that four-cycle structure; the density
+$\rho$, the proof of its positivity and the absence of any numerical step are
+what differ. We have not recertified the computer-assisted steps of \cite{Bru},
+and the proof above does not depend on them. Spriet's equation (11) is a
+different question and is Theorem~\ref{thm:A}.
+\end{remark}
+
+\begin{remark}
+Fix a pure KD-positive state $\tau$ on $V/U$, and let $P=JJ^*$.
+The trace-preserving positive map $\Phi(A)=J^*AJ+\Tr((I-P)A)\tau$ is a
+left inverse of the lift. It sends the ambient pure hull into the finite pure
+hull by the compression argument above. Both maps contract the trace norm
+on self-adjoint operators (apply positivity to the positive and negative
+parts), so the lift preserves distance to the pure hull. Finite-group
+retractions of this kind appear in \cite{Bru}.
+\end{remark}
+
+\paragraph{Structure of the reduced group.} Assume a nonempty chain and
+put $C=\bigcap_{L\in\K}L$. Then $C=G^\circ$ (van Dantzig's theorem applied in
+$K/K^\circ$). The quotient $G/A_0$ is discrete and torsion-free: if
+$mx\in L\in\K$ with $m\ge1$, then $L+\mathbb Zx$ is a union of at most $m$
+translates of $L$, hence compact open. In $A_0/C$ the images of compact open
+subgroups exhaust the group and form a neighborhood basis of $0$. Each finite
+interval is trivial or cyclic of order $p^k$ for a single prime $p$, with
+consecutive steps of index $p$. With a lower endpoint the reduced group is
+discrete: trivial, $C_{p^k}$, or the Pr\"ufer group (the increasing union of
+cyclic groups of order $p^k$). Without a lower endpoint, each compact open
+member is the inverse limit of its cyclic quotients of order $p^k$; nested
+compactness gives surjectivity, and their kernels have trivial intersection.
+Compatible generators identify this limit with $\mathbb Z_p$. With no upper
+endpoint, successive members have index $p$. An isomorphism $i$ from the
+initial member onto $\mathbb Z_p$ extends on the $j$-th larger member by
+$x\mapsto p^{-j}i(p^jx)$, giving the union $\mathbb Q_p$. This list
+describes only $A_0/C$; for example $\mathbb T\times\mathbb Q_p\times\mathbb Z$
+has reduced group $\mathbb Q_p$, which is why the proof of Theorem~\ref{thm:B}
+uses translated blocks rather than a splitting.
+
+\section{A second proof of Theorem~\ref{thm:B}: kernel fibers and sectors}
+\label{sec:B2}
+
+This route avoids the characteristic-function support lemma but shares
+\eqref{eq:cellA} and the finite theorem with Section~\ref{sec:B}.
+
+\paragraph{Kernel fibers.} Put $f_z(x)=k_\rho(x,x+z)$. Reality of
+\eqref{eq:KD} and uniqueness in rowwise Plancherel give
+$k_\rho(x,x+z)=\overline{k_\rho(x,x-z)}$ a.e.; Hermiticity gives
+$\overline{k_\rho(x,x-z)}=k_\rho(x-z,x)$; hence $T_zf_z=f_z$ in $L^2(G)$ for
+a.e.\ $z$. Then $\widehat f_z$ is supported on $\langle z\rangle^\perp$. If
+$f_z\neq0$, this closed subgroup has positive measure, hence is open, so
+$\overline{\langle z\rangle}$ is compact and $z\in A_0$ (using $K$). The kernel
+therefore vanishes a.e.\ between distinct cosets of $A_0$, and the coset
+projections commute with $\rho$. (When $\K=\varnothing$ the whole kernel
+vanishes, by the structure theorem for LCA groups.)
+
+\paragraph{Translations by $C=G^\circ$.} For compact open $V$ the dual of $V$ is
+countable. Each character of $V$ nontrivial on $C$ maps $C$ onto the circle and
+has Haar-null kernel; off the union of these kernels, double annihilation gives
+$C\subseteq\overline{\langle z\rangle}$. Using an exhaustion $V_n\uparrow A_0$,
+for a.e.\ $z\in A_0$ strong continuity extends $T_zf_z=f_z$ to $T_cf_z=f_z$ for
+every $c\in C$, so $T_c\rho T_c^*=\rho$ for each $c$.
+
+\paragraph{Sectors.} For $\lambda\in\widehat C$ let
+$S_\lambda=\int_C\lambda(c)T_c\,dc$ (probability Haar measure); in frequency it
+multiplies by $\one_{\{\chi|_C=\lambda\}}$. These countably many projections sum
+strongly to $I$ and commute with $\rho$ and with $M_a=\one_{a+A_0}$. For a
+bounded position multiplier $m$ and Fourier multiplier with symbol $h$,
+$D_{m\rho\mathcal F^{-1}h\mathcal F}=m(x)h(\chi)D_\rho$ (rank-one identity and
+density). Because of the commutations, each block $M_a\rho S_\lambda$ has
+density $\one_{a+A_0}(x)\one_{\chi|_C=\lambda}D_\rho$, hence is positive; the
+blocks sum to $\rho$ in trace norm.
+
+\paragraph{Descent.} Extend $\lambda$ to $b\in\Ghat$ and remove the
+displacement $M_bT_a$. Put $H=A_0/C$ with quotient Haar measure from $dc(C)=1$.
+Then $(If)(x)=\one_{A_0}(x)f(x+C)$ is an isometry of $L^2(H)$ onto the sector,
+and $\widehat{If}(\chi)=\one_{C^\perp}(\chi)\widehat f(r(\chi))$ where
+$r:C^\perp\to\widehat H$ is the open quotient map with compact kernel
+$A_0^\perp$. Weil integration over $C$ gives the position isometry.
+Applying Plancherel to $If$ and using the displayed formula for its Fourier
+transform fixes the dual push-forward measure with constant one. Consequently
+$D_{IBI^*}(x,\chi)=D_B(x+C,r(\chi))$ on $A_0\times C^\perp$ and $0$ elsewhere,
+and pull-back reflects a.e.\ positivity. Each positive-trace block descends,
+after normalization, to a KD-positive state on $H$, where the compact open
+subgroups are exhaustive and form a neighborhood basis. The single-block
+recovery of Section~\ref{sec:B}.1 and \cite[Thm.~6.1]{DLR} approximate it by
+mixtures; preimages of compact open subgroups of $H$ are compact open in $G$
+with equal volume, and characters of $H$ extend to $G$, so the lifted finite
+Haar vectors are pure KD-positive states of $G$. Approximating finitely many
+sectors and bounding the summable tail completes the second proof. \qed
+
+\section{Formal verification in Lean}\label{sec:lean}
+
+The formalization uses Lean~4 and Mathlib~\cite{mathlib}.
+
+\paragraph{Statements.} {\raggedright \nolinkurl{Spriet.equation11} is Theorem~\ref{thm:A}.
+\nolinkurl{Spriet.Compact12.equation12_explicit} is Theorem~\ref{thm:B}.
+Both quantify over every Hausdorff second-countable locally compact abelian
+group $G$ and every Haar measure on it; the only further hypothesis of the
+second is that any two compact open subgroups are comparable by inclusion.
+\nolinkurl{Spriet.Compact12.equation12_explicit_iff} is Theorems~\ref{thm:B}
+and~\ref{thm:D} together: for the same sets of operators, equality holds if
+and only if any two compact open subgroups are comparable. Its necessity half
+is \nolinkurl{Spriet.Compact12.incomparable_obstructs_equation12}, which gives
+the separating state for every Haar measure and every countable Hilbert basis.
+Proposition~\ref{prop:prime} is
+\nolinkurl{Spriet.Converse.Grid.all_prime_separators} together with
+\nolinkurl{Spriet.Converse.Klein.klein_block_certificate} for $p=q=2$.
+\par}
+The objects are the ones of Section~\ref{sec:conv}:
+\begin{itemize}
+\item Hilbert--Schmidt operators are bounded operators on $L^2(G)$ whose
+columns in a countable Hilbert basis are square-summable, with that norm. Such a
+basis exists, and neither the class nor the norm depends on its choice (both
+are proved).
+\item \texttt{fourierPlancherel} is an onto linear isometry
+$L^2(G)\to L^2(\Ghat)$ for a constructed Haar measure on the Pontryagin dual,
+and it equals the Fourier integral on every integrable input
+(\nolinkurl{fourierPlancherel_integral}). The KD map is the resulting partial
+Plancherel transform, and agrees with \eqref{eq:KD} (Section~1).
+\item KD reality and positivity are almost-everywhere conditions for the
+product Haar measure. Pure states are rank-one projectors onto unit vectors.
+\item Trace-class operators are the nuclear operators; their norm is proved
+equal to $\Tr\sqrt{T^*T}$ (\nolinkurl{trace_distance_formula}), and closures are
+taken in that norm. Density operators are positive with diagonal trace one.
+\end{itemize}
+
+\paragraph{Inputs proved in the formalization.} {\raggedright The case without compact open
+subgroups (\nolinkurl{noWindow_kdReal_eq_zero}), the support property of the
+characteristic function of a KD-real operator, the Fourier unitary on groups
+with a compact open subgroup and on general groups, and Theorem~6.1 of
+\cite{DLR} for cyclic groups of prime-power order
+(\nolinkurl{prime_power_hull_eq}) are all proved, not assumed. So are the two
+inputs of Theorem~\ref{thm:D} from \cite{DLR}: the classification of finite pure
+KD-positive vectors (\nolinkurl{Spriet.Eq12.finite_pure_packet}) and the
+positivity and separation of the four-dimensional state of
+Section~\ref{sec:C}. The harmonic
+analysis on general locally compact abelian groups (Fourier inversion,
+Plancherel, positive-type functions and character separation) adapts 24
+modules of the open-source library \texttt{pontryagin} \cite{pont}, released
+under the Apache~2.0 licence; we credit that library for these results.\par}
+
+\paragraph{Route.} The formal proof of Theorem~\ref{thm:A} follows the
+compact-rectangle argument of Section~\ref{sec:A1}. The formal proof of
+Theorem~\ref{thm:B} follows the strategy of Section~\ref{sec:B}: finite sections
+under the chain hypothesis, localization, and recovery in trace norm, with the
+localization done by averaging over compact windows. The formal proof of
+Theorem~\ref{thm:D} follows Section~\ref{sec:C}; it lists some projectors of
+$C$ more than once and therefore normalizes $M$ with a constant
+$K=2+\sum_i|c_i|^2$ in place of $2q-1$, where the $c_i$ are the coefficients of
+$v$ in that list. None of the three is a line-by-line transcription of the
+text.
+
+\paragraph{Not formalized.} Theorem~\ref{thm:C} as an equivalence (the
+implication used for Theorem~\ref{thm:D} is formalized, as
+\nolinkurl{block_witness_obstructs_equation12}) and the second proofs of
+Sections~\ref{sec:A2} and~\ref{sec:B2}.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Necessity is not a new statement.} The equivalence in
+Theorem~\ref{thm:D} was public before this paper, in the unrefereed pieces
+\cite{Bru} and \cite{He} (Section~1 and Remark~\ref{rem:converse}). Our proof
+uses the reduction and the four-cycle structure of \cite{Bru}.
+\item \textbf{Formal verification} covers Theorems~A, B and~D
+(Section~\ref{sec:lean}); Theorem~C as an equivalence and the second proofs
+are written mathematics only. A Lean check certifies the formal statements; their match
+with Spriet's statements rests on the definitions listed in
+Section~\ref{sec:lean}.
+\item \textbf{Sources.} Equation numbers and wording refer to
+arXiv:2507.23628v3. The publisher record supplies the journal metadata.
+\item \textbf{Priority.} Searches up to 6 December 2026 (Section~1,
+\cite{Spr,DLR,Xu,Nic,KLSW,FG,Bru,CYZ}) found one other public claim of
+Theorems~\ref{thm:A}--\ref{thm:C}: the preprint \cite{He} of 3 December 2026,
+which is unrefereed and not formally verified. The present work is independent
+of it and makes no claim of priority over it. For Theorem~\ref{thm:D} the
+searches found a prior finite statement in \cite{Bru} and the conditional
+locally compact extension in \cite{He}. The search does not establish
+exhaustive priority.
+\end{itemize}
+
+\section*{Use of AI tools}
+The results were obtained with the author's own custom harness built on various AI models. Working under the author's direction, the harness found the proofs, wrote the computer checks and the Lean formalization, and drafted the manuscript. The author checked the arguments and the correspondence between the Lean statements and the published problems, and takes full responsibility for the content.
+
+\section*{Acknowledgements}
+Spriet formulated equations (11) and (12), characterized the pure projectors,
+proved the incidence-support characterization and settled the empty and compact
+connected cases. De Bi\`evre, Langrenez and Radchenko proved the finite
+theorems used here and found the four-dimensional state of
+Section~\ref{sec:C}. The reduction to pairs of primes and the four-cycle
+structure used for Theorem~\ref{thm:D} are due to the note of Fable \& Astra
+led by J.-P.~Bruneton. The formalization builds on Mathlib and on the
+\texttt{pontryagin} library, and we thank their contributors.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Spr} M.~Spriet, \emph{Characterizing the Kirkwood--Dirac positivity on
+second countable LCA groups}, arXiv:2507.23628v3 (20 February 2026); J.\ Fourier
+Anal.\ Appl.\ \textbf{32}, 99 (2026), \url{https://doi.org/10.1007/s00041-026-10309-4}.
+\bibitem{DLR} S.~De Bi\`evre, C.~Langrenez and D.~Radchenko, \emph{The
+Kirkwood--Dirac representation associated to the Fourier transform for finite
+abelian groups: positivity}, arXiv:2501.12252v2; Ann.\ Henri Poincar\'e
+\textbf{27} (2026) 3093--3112, \url{https://doi.org/10.1007/s00023-025-01614-7}.
+\bibitem{Nic} F.~Nicola, \emph{Maximally localized Gabor orthonormal bases on
+locally compact Abelian groups}, Adv.\ Math.\ \textbf{451} (2024) 109786,
+\url{https://doi.org/10.1016/j.aim.2024.109786}.
+\bibitem{Xu} J.~Xu, \emph{Hermitian Kirkwood--Dirac real operators for discrete Fourier transformations}, J.\ Math.\ Phys.\ \textbf{66},
+102104 (2025), arXiv:2412.16945.
+\bibitem{KLSW} J.~Kiukas, P.~Lahti, J.~Schultz and R.~F.~Werner, \emph{Characterization of
+informational completeness for covariant phase space observables}, J.\ Math.\ Phys.\ \textbf{53}, 102103 (2012), arXiv:1204.3188.
+\bibitem{FG} R.~Fulsche and N.~Galke, \emph{Quantum harmonic analysis on locally compact abelian groups},
+J.\ Fourier Anal.\ Appl.\ \textbf{31}, 13 (2025), \url{https://doi.org/10.1007/s00041-024-10140-9}.
+\bibitem{CYZ} L.-Y.~Cai, Y.-H.~Yang and Z.-J.~Zheng, \emph{Kirkwood--Dirac classical states based on
+discrete Fourier transform: representation with directed graph}, arXiv:2603.13863 (2026).
+\bibitem{He} Z.~He, \emph{Finite sections, real spans and Wigner positivity for
+Fourier KD symbols}, version 1.0, Zenodo, 3 December 2026, unrefereed,
+\url{https://doi.org/10.5281/zenodo.24798601}.
+\bibitem{LAD} C.~Langrenez, D.~R.~M.~Arvidsson-Shukur and S.~De Bi\`evre,
+\emph{Characterizing the geometry of the Kirkwood--Dirac positive states},
+J.\ Math.\ Phys.\ \textbf{65}, 072201 (2024), arXiv:2306.00086.
+\bibitem{YYGWC} Y.-H.~Yang, S.~Yao, S.-J.~Geng, X.-L.~Wang and P.-Y.~Chen,
+\emph{Geometry of Kirkwood--Dirac classical states: a case study based on
+discrete Fourier transform}, J.\ Phys.\ A \textbf{57}, 435303 (2024),
+arXiv:2404.09399.
+\bibitem{Thio} J.~J.~Thio, S.~Yang, N.~Yunger Halpern, S.~De Bi\`evre,
+C.~H.~W.~Barnes and D.~R.~M.~Arvidsson-Shukur,
+\emph{Kirkwood--Dirac nonpositivity is a necessary resource for quantum
+computing}, Phys.\ Rev.\ Lett.\ \textbf{137}, 080601 (2026),
+\url{https://arxiv.org/abs/2506.08092}.
+\bibitem{Bru} Fable \& Astra (research led by J.-P.~Bruneton),
+\emph{Kirkwood--Dirac positive states of finite abelian Fourier pairs: mixtures
+of pure states exhaust them only for cyclic groups of prime-power order},
+research note, 23 November 2026, unrefereed,
+\url{https://openquantumproblems.com/research/kd-z3x3.pdf?v=2026-11-23}; see also
+Open Quantum Problems N20, \url{https://openquantumproblems.com/p/N20}.
+\bibitem{pont} The pontryagin contributors, \emph{pontryagin: harmonic analysis
+on locally compact abelian groups in Lean~4}, revision
+\texttt{4f72437124104369dc18ac380061bc2006f8e392},
+\url{https://github.com/shosonoda/pontryagin}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library},
+in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP
+2020), 367--381, \url{https://doi.org/10.1145/3372885.3373824}.
+\end{thebibliography}
+
+\end{document}

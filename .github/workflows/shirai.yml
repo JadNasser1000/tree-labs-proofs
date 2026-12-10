@@ -1,0 +1,82 @@
+name: Shirai triangle
+on:
+  push:
+    paths: ['shirai-ising-triangle/**', '.github/workflows/shirai.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    name: Lean build, axiom audit, kernel replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: shirai-ising-triangle/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source hashes
+        working-directory: shirai-ising-triangle
+        run: sha256sum -c SOURCE-SHA256SUMS
+      - name: No sorry, admit, added axioms or native_decide in sources
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b|implemented_by' Shirai Shirai.lean; then exit 1; fi
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain and pins
+        run: |
+          cat lean-toolchain
+          lean --version
+          grep -A3 '"name": "mathlib"' lake-manifest.json || true
+          grep '"rev"' lake-manifest.json
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build (warnings are errors)
+        run: lake --fail-level=warning build
+      - name: Axiom audit
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean | tee audit.txt
+          python3 ../checks/check_axioms.py audit.txt
+      - name: Kernel replay of every module
+        run: |
+          for f in Shirai/*.lean; do
+            m="Shirai.$(basename "$f" .lean)"
+            echo "== $m"
+            lake env leanchecker -v "$m"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shirai-axiom-audit
+          path: shirai-ising-triangle/lean/audit.txt
+  exact-check:
+    name: Independent exact checker (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -I -B shirai-ising-triangle/checks/independent_verify.py > verify.json
+          python3 -c "import json; d=json.load(open('verify.json')); assert d['verdict']=='PASS'; print('verdict', d['verdict'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shirai-exact-check
+          path: verify.json
+  paper:
+    name: Build PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-fonts-recommended
+      - working-directory: shirai-ising-triangle/paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shirai-pdf
+          path: shirai-ising-triangle/paper/main.pdf

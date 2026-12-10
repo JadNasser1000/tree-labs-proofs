@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\Id}{I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avg}[2]{\langle #1,#2\rangle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Quantum correlations attaining the sharp\\ Bob-setting cutoff}
+\author{Jad Nasser}
+\date{10 December 2026}
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={Quantum correlations attaining the sharp Bob-setting cutoff}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zambrini Cruzeiro and Gisin ask whether quantum correlations attain their
+sharp nonsignalling cutoff for the number of Bob settings needed to detect
+nonlocality. We obtain an affirmative answer for every finite input and
+output alphabet in their question. Their two families of facets each admit
+a rational two-qubit strategy with violation $1/5$ in the normalization
+of their paper. Mixing the strategy with an appropriate local behavior
+makes every single-setting deletion local.
+\end{abstract}
+\begin{theorem}
+Let $X,A,B\ge 2$ be integers and set $K=A^X-X(A-1)$. There exists a
+finite-dimensional bipartite quantum behavior with $X$ Alice settings,
+$K$ Bob settings, $A$ Alice outcomes and $B$ Bob outcomes that is nonlocal
+although deleting any one Bob setting gives a local behavior.
+\end{theorem}
+The upper bound is Theorem~1 of \cite{cg}. We use its explicit
+indispensable facets, Eqs.~(69) and (89), and their outcome lifting in
+\S9. An indispensable setting for a facet is one that cannot be
+omitted in any equivalent affine representation on the nonsignalling
+affine space. Local means a convex combination of deterministic
+local strategies.
+
+\begin{lemma}
+Let $F\ge 0$ define a local facet for which every Bob setting is
+indispensable. If a finite-dimensional quantum point $q$ satisfies
+$F(q)<0$, there is a finite-dimensional quantum point violating $F$
+whose restriction after every one-setting deletion is local.
+\end{lemma}
+\begin{proof}
+Let $p^\circ$ be the uniform average of the deterministic vertices on
+the facet. It lies in its relative interior. Lift every facet inequality
+of each one-setting deletion to the original scenario by ignoring the
+omitted setting. Each lift is valid and proper, since every restricted
+local behavior extends by a constant output on the omitted setting.
+If a lift were tight at $p^\circ$, it would vanish on the entire facet.
+Its face would equal that facet by maximality, giving a representation
+of the facet that omits a setting. This contradicts indispensability.
+
+All these lifts have positive slack at $p^\circ$. Their number is finite.
+For sufficiently small $t>0$ each still holds at $p_t=(1-t)p^\circ+tq$,
+so every one-setting deletion is local. Meanwhile $F(p_t)=tF(q)<0$.
+The mixture is quantum: a shared finite classical flag selects a local
+strategy or the realization of $q$. Equivalently the parties can include
+the flag in a finite-dimensional block-diagonal state and measurements.
+\end{proof}
+This uses the relative-interior argument of \cite[\S10]{cg} on a segment
+contained in the quantum set. We now give the violating point for each family.
+
+\section*{The two quantum strategies}
+Write $Z=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ and
+$T=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ for the
+real Pauli matrices. Set
+\[
+ P_\pm=(\Id\pm Z)/2,\quad Q_\pm=(\Id\pm T)/2,\quad
+ D_\pm=\tfrac12\bigl(\Id+(3Z\pm4T)/5\bigr).
+\]
+The $D_\pm$ are projectors since $Z$ and $T$ anticommute and
+$3^2+4^2=5^2$. Use $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$.
+Its joint expectation for real symmetric matrices is
+$\avg{H}{D}=\tr(HD)/2$. In particular
+\[
+ \avg{(Z\pm T)/2}{D_\pm}=7/20,\qquad
+ \avg{(Z+T)/2}{\Id-D_+}=-7/20 .
+\]
+
+\textbf{Three or more Alice settings.}
+In \cite[Eq.~(69)]{cg}, a Bob setting is a cell of a partition of the
+Alice response strings. The line $L_i$ leaves coordinate $i$ free,
+fixes its cyclic predecessor to $1$, and fixes every other coordinate
+to $0$. Each string outside the lines gives a singleton cell.
+Writing $J_C$ for the fixed coordinates and $c_j$ for their
+values, the local bound is
+\[
+ W=\sum_C\left(\sum_{j\in J_C}p(c_j,1\mid j,C)
+                 -(|J_C|-1)p_B(1\mid C)\right)\le1 .
+\]
+Alice uses $P_+,P_-$ for outcomes $0,1$ at setting 1, and $Q_+,Q_-$
+at setting 2. Further outcomes have zero effect. Every later setting
+returns $0$. Bob uses the listed effects for outcome $1$ and returns
+$0$ on the complementary effect. All unlisted settings return $0$.
+\[
+\begin{array}{c|c|c|c}
+ C & \text{effective Alice operator }H_C & \text{Bob effect }D_C & \avg{H_C}{D_C}\\\hline
+ L_2 & P_- & \Id & 1/2\\
+ L_3 & P_++Q_- -\Id=(Z-T)/2 & D_- & 7/20\\
+ \{0^X\} & P_++Q_+ -\Id=(Z+T)/2 & D_+ & 7/20
+\end{array}
+\]
+The contributions of $\Id$ from the deterministic later settings cancel
+the corresponding marginal subtractions. The zero string belongs to no
+line. These statements hold also for $X=3$, where $L_3$ has two fixed
+coordinates. Thus $W=6/5$.
+
+\textbf{Two Alice settings.}
+Use the notation of \cite[Eq.~(88)]{cg}. The indicators $r_i,c_j$ refer
+to nonzero Alice outputs at settings 1 and 2, with $r=\sum_i r_i$ and
+$c=\sum_j c_j$. The inequality, evaluated by taking expectations, is
+\[
+ F=1+(A-2)r-c+\sum_{i,j=1}^{A-1}b_{ij}(-r_i+c_j)+b_*(r+c-1)\ge0 .
+\]
+Use $r=r_1=P_+$ and $c=c_1=Q_+$, with every other nonzero output
+assigned zero effect. Bob uses $D_-$ at $(1,1)$, $\Id$ at $(1,j)$ for
+$j>1$, zero at all other pairs, and $\Id-D_+$ at $*$. The $A-2$ constant
+effects cancel $(A-2)r$. We obtain
+\[
+ F=\tfrac12+\avg{(T-Z)/2}{D_-}
+             +\avg{(Z+T)/2}{\Id-D_+}
+   =\tfrac12-\tfrac7{20}-\tfrac7{20}=-\tfrac15 .
+\]
+The cancellation is empty at $A=2$. For $B>2$, the source lifts outcome
+$1$ to the event of a nonzero outcome. Giving the additional outcomes
+zero effects preserves these values and the source proves indispensability
+for the lifted facet. The lemma applies in the full alphabet.
+
+\section*{An exact five-setting example}
+At $(X,A,B)=(3,2,2)$, $K=5$. Write the Bob settings in the order
+$L_1,L_2,L_3,\{000\},\{111\}$. There are 40 deterministic strategies
+saturating $W\le 1$. Let $p^\circ$ be their uniform average and $q$ the
+strategy above. An explicit choice is
+\[
+ p=\frac{63p^\circ+q}{64},\qquad W(p)=1+\frac1{320}.
+\]
+The file \texttt{five-setting-local-models.json} gives a local model
+after deletion of each of the five settings, in order. Each entry is
+a triple consisting of Alice's three output bits, Bob's four retained
+output bits (in their original order), and a positive rational weight.
+Each list sums to one. The five lists contain respectively 20, 20, 19,
+19 and 20 deterministic strategies.
+
+The companion \texttt{verify\_witness.py} uses exact rational arithmetic.
+It constructs $p^\circ$ directly from the deterministic behaviors,
+evaluates the full five-setting expression, and matches each restricted
+distribution to its supplied local model. For binary outcomes the two
+one-party marginals and the joint probability of $(1,1)$ determine all
+four joint probabilities. Matching these coordinates for every input
+pair verifies the entire behavior. The checker also evaluates the
+strategies in several larger alphabets. The general theorem follows
+from the preceding argument.
+
+\paragraph{Scope.} The point $q$ is realized on two qubits. The point
+$p_t$ whose every setting is indispensable also uses a finite classical
+flag. The result is an existence theorem in the finite-dimensional quantum
+set and takes the facet and indispensability results of \cite{cg} as inputs.
+The separate facet enumeration for the two-setting, four-outcome polytope
+remains outside its scope.
+
+\paragraph{Independent derivation.}
+Starting from the published question alone, Claude Opus~5.5 obtained the
+same theorem using different two-qubit measurements. The following
+values are attained by the raw quantum point, before mixing with $p^\circ$.
+For $X=2$, replacing $(3Z\pm4T)/5$ by $(Z\pm T)/\sqrt2$ in the
+construction above gives $F=(1-\sqrt2)/2$.
+
+For $X\ge3$, give Alice's outcome-$0$ projectors at the first three
+settings coplanar Bloch vectors at angles $0,\pi/3,-\pi/3$, respectively.
+Later settings return $0$. Bob projects onto the positive eigenspace of
+each effective Alice operator $H_C$ in the real measurement plane.
+A cell prescribing an impossible outcome has $H_C\le0$. In a remaining
+cell, let $m$ count the fixed coordinates among the three qubit
+measurements and $v$ be the sum of their Bloch vectors, with sign $+$
+for a fixed $0$ and $-$ for a fixed $1$. The eigenvalues of $H_C$ are
+$1-m/2\pm\lVert v\rVert/2$. For $X=3$ the three lines have norms
+$\sqrt3,1,1$ and the two singletons have norm $2$. For $X\ge4$, intersecting
+the partition with the slice of allowed outputs leaves the lines
+$\{100,110\},\{010,011\}$ and four singletons $000,001,101,111$.
+The two lines have norm $1$ and each singleton has norm $2$.
+Summing the positive eigenvalues and dividing by two gives
+$W=1+\sqrt3/4$ for $X=3$ and $W=3/2$ for $X\ge4$.
+
+\paragraph{Formal verification.} The companion Lean development proves the cutoff for every finite $X,A,B\ge2$. It constructs the quantum table, proves nonlocality, and reconstructs a local joint table after each single-setting deletion. The general endpoint is in \nolinkurl{BellCutoff/Universal.lean}.
+
+\section*{Use of AI tools}
+Jad Nasser directed this research using his custom harness built on multiple AI models. The models contributed to proof discovery, the computational checks, the Lean formalization and drafting the manuscript. Jad Nasser is the author and takes responsibility for its contents.
+
+\begin{thebibliography}{1}
+\bibitem{cg} E. Zambrini Cruzeiro and N. Gisin,
+\emph{How many settings can a tight Bell inequality require?},
+arXiv:2611.37893v1 (27 November 2026).
+\href{https://arxiv.org/html/2611.37893v1}{Full text}, especially
+\S\S7--11.
+\end{thebibliography}
+\end{document}

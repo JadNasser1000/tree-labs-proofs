@@ -1,0 +1,54 @@
+name: Ring tree obstruction
+on:
+  push:
+    paths: ['holographic-tree-obstructions/**', '.github/workflows/ring.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    name: Lean build, axiom audit, kernel replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: holographic-tree-obstructions/lean-ring
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, admit, added axioms, native_decide, unsafe or implemented_by in sources
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b|implemented_by|\bunsafe\b' RingObstruction RingObstruction.lean; then exit 1; fi
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain and pins
+        run: |
+          cat lean-toolchain
+          lean --version
+          grep -A3 '"name": "mathlib"' lake-manifest.json || true
+          grep '"rev"' lake-manifest.json
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build (warnings are errors)
+        run: lake --fail-level=warning build
+      - name: Axiom audit
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean | tee audit.txt
+          python3 ../checks/check_axioms_ring.py audit.txt
+      - name: Kernel replay of every module
+        run: |
+          for f in RingObstruction/*.lean; do
+            m="RingObstruction.$(basename "$f" .lean)"
+            echo "== $m"
+            lake env leanchecker -v "$m"
+          done
+      - name: Lean table row207 equals line 207 of Rota's pinned rays.txt
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/rays.txt" 'https://raw.githubusercontent.com/Max-Rota/SSA-compatible-Extreme-Rays-of-the-Subadditivity-Cone/e973df6e0aa6d1c8e551b13f1998defdd24e2686/n%3D6/rays.txt'
+          echo "4e39168b0d21e1723e98ea3c9c4f08b4c90c573519b47db257baab5079833344  $RUNNER_TEMP/rays.txt" | sha256sum -c -
+          python3 -I -B ../checks/row_matches_source.py RingObstruction/Ray207.lean "$RUNNER_TEMP/rays.txt" 207
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ring-axiom-audit
+          path: holographic-tree-obstructions/lean-ring/audit.txt

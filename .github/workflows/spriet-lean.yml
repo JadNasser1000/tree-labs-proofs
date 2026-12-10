@@ -1,0 +1,59 @@
+name: Spriet equations (11) and (12) (Lean)
+on:
+  push:
+    paths: ['fourier-kirkwood-dirac/lean/**', '.github/workflows/spriet-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    name: Clean build, axiom audit, kernel replay of every module
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: fourier-kirkwood-dirac/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: No proof escapes or meta code in any source
+        run: |
+          D="Spriet Pontryagin Eq12 Global Compact12 Converse Spriet.lean"
+          if grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*(private |protected )?axiom\b|\bunsafe\b|implemented_by|@\[extern|addDeclWithoutChecking|skipKernelTC|ofReduceBool|trustCompiler' $D; then exit 1; fi
+          # One recursion-depth option is allowed: a kernel-checked `decide` over the 4-cell rectangles of C2 x C2.
+          if grep -rnE '^\s*(elab|macro|syntax|run_cmd|run_tac|#eval|initialize|opaque)\b|set_option (debug|maxRecDepth)' $D | grep -vE '^Converse/KleinData\.lean:[0-9]+:set_option maxRecDepth 8000 in$'; then exit 1; fi
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain and pins
+        run: |
+          cat lean-toolchain
+          lean --version
+          grep '"rev"' lake-manifest.json
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build every library (warnings are errors)
+        run: |
+          mods=$(find Spriet Pontryagin Eq12 Global Compact12 Converse -name '*.lean' | sort | sed 's/\.lean$//; s#/#.#g; s/^/+/')
+          echo "$mods" | wc -l
+          lake --fail-level=warning build Spriet $mods
+      - name: Independent axiom audit of the endpoint theorems
+        run: |
+          lake env lean -DwarningAsError=true IndependentAudit.lean | tee independent-audit.txt
+          python3 -I -B check_independent_audit.py independent-audit.txt
+      - name: Kernel replay of every module
+        run: |
+          n=0
+          for f in $(find Spriet Pontryagin Eq12 Global Compact12 Converse -name '*.lean' | sort); do
+            m="${f%.lean}"; m="${m//\//.}"
+            out=$(lake env leanchecker -v "$m")
+            echo "$out" | tail -1
+            echo "$out" | grep -q "replaying $m" || { echo "not replayed: $m"; exit 1; }
+            n=$((n+1))
+          done
+          echo "replayed $n modules"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spriet-independent-audit
+          path: fourier-kirkwood-dirac/lean/independent-audit.txt

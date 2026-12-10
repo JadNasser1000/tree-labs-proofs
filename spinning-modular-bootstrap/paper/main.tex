@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={Exact gap slopes for the spinning Virasoro modular bootstrap at large central charge}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Lam}{\Lambda_{\mathrm V}}
+\newcommand{\Gcs}{G_{\mathrm{CS}}}
+\newcommand{\halfline}{[0,\infty)}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Hank}{\mathcal H}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\av}{\operatorname{avg}}
+\title{Exact gap slopes for the spinning Virasoro\\ modular bootstrap at large central charge}
+\author{Jad Nasser}
+\date{\small Proofs and Lean verification completed 5 December 2026\\
+Manuscript revised 10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the optimal large-central-charge dimension-gap slope for two classes of Virasoro modular-bootstrap functionals. For continuous spin, every admissible two-variable Fourier-antisymmetric functional obeys a lower bound on its excluded gap with error \(O(c^{1/3}(\log c)^{2/3})\). For integer spin we allow every reduced rational cusp through denominator \(Q\). A complete residue period gives a uniform obstruction at each feasible test that covers the period. The bound passes to the unrestricted infimum for every fixed \(Q\) and for every cutoff function eventually bounded by \((1-\epsilon)\log c\), with fixed \(\epsilon>0\). In both settings the limiting reciprocal slope is \(12\pi^2/(\pi^2+4\arsinh^2 1)\). The lower bounds follow from an averaged harmonic-measure estimate on a slit strip. For the reverse bound we construct radial negative Fourier eigenfunctions with positive signed vacuum and a controlled sign on the entire exterior. Both slope theorems have independently replayed Lean proofs.
+\end{abstract}
+
+\section{The gap problems}
+
+A modular-bootstrap functional excludes a proposed spectral gap when its action on the vacuum is positive and its action on every allowed state above the gap is nonnegative. The optimization variable is therefore the \emph{test threshold} \(D\). If a functional works at \(D\), it works at every larger threshold. We study the infimum of these thresholds as the central charge grows. Modular constraints on the lightest primary and their relation to Fourier optimization are discussed in \cite{Hellerman,FriedanKeller,HMR}. The spinless problem has the same leading constant \cite{Spinless}. Here the lower bounds must hold for functionals that can distinguish spins, while radial trials still suffice for the upper bounds. The proofs adapt the potential-theoretic method of \cite{Spinless}. Section~\ref{sec:prior} says what is taken from that work and how the theorems relate to earlier statements about spin.
+
+Write
+\begin{equation}\label{eq:scales}
+ \alpha=\frac{c-1}{24},\quad A=4\pi\alpha,\quad
+ s_*=\frac{2\arsinh 1}{\pi},\quad
+ \Lam=\frac{12}{1+s_*^2}=9.12663402556\ldots .
+\end{equation}
+We take \(c\) real and \(\alpha\ge2\). In the rescaled momentum variables
+\(h=\alpha(1+t_1^2)\), \(\bar h=\alpha(1+t_2^2)\), the dimension is
+\(\Delta(t_1,t_2)=2\alpha+\alpha(t_1^2+t_2^2)\). The modular inversion acts through the quadrant cosine transform
+\[
+ (\mathcal F_2 F)(z_1,z_2)=\frac{2A}{\pi}\int_0^\infty\!\int_0^\infty
+ F(t_1,t_2)\cos(At_1z_1)\cos(At_2z_2)\dd t_1\dd t_2 .
+\]
+
+\begin{definition}[Continuous-spin test]\label{def:admissible}
+A real function \(F\) on \(\R^2\) is even in each coordinate and invariant under exchange of coordinates. We call it admissible if \(\mathcal F_2F=-F\) pointwise on \(\R^2\), there is a \(\delta>0\) with
+\[
+ \int_{\halfline^2}|F(t_1,t_2)|\exp((A+\delta)(t_1+t_2))\dd t_1\dd t_2<\infty ,
+\]
+and the signed vacuum is strictly positive. With \(u=i\sqrt{1-1/\alpha}\) and the continuation \(F=-\mathcal F_2F\), this vacuum is
+\[
+ F_{\vac}=F(i,i)-2F(u,i)+F(u,u).
+\]
+A threshold \(D>0\) is feasible if an admissible \(F\) satisfies \(F(t_1,t_2)\ge0\) for all real \(t_1,t_2\) with \(\Delta(t_1,t_2)\ge D\). Let \(\Gcs(c)\) be the infimum of the feasible thresholds.
+\end{definition}
+
+The exponential margin supplies the continuation on a neighborhood of the closed unit polystrip. The three vacuum evaluations are real. By exchange symmetry their mixed terms combine to give
+\begin{align}
+ F_{\vac}&=-\frac{2A}{\pi}\int_{\halfline^2}F(t_1,t_2) W(t_1,t_2)\dd t_1\dd t_2,\label{eq:signed}\\
+ W(t_1,t_2)&=S(t_1)S(t_2),\qquad
+ S(t)=\cosh(At)-\cosh\bigl(At\sqrt{1-1/\alpha}\bigr).\nonumber
+\end{align}
+The vacuum thus constrains a signed integral over the entire quadrant.
+
+\begin{theorem}[Continuous spin]\label{thm:main_CS}
+There is an absolute \(C>0\) such that for every real \(c\ge2401\),
+\[
+ \Gcs(c)\ \ge\ \frac{c-1}{\Lam}-C c^{1/3}(\log c)^{2/3}.
+\]
+The gap is eventually positive and finite, and
+\(\displaystyle\lim_{c\to\infty}c/\Gcs(c)=\Lam\).
+\end{theorem}
+
+\subsection{The full rational cusp family}
+
+For \(Q\in\N\), \(Q\ge1\), let \(\mathcal C_Q\) consist of \(0/1\) and the reduced \(p/q\) with \(2\le q\le Q\), \(1\le p\le q/2\). Set \(L_Q=\lcm(1,\ldots,Q)\). Each nonprincipal \(p/q\) has a unique partner \(\bar p/q\) in the same set satisfying \(p\bar p\equiv\pm1\bmod q\). The principal cusp is its own partner. The pairing arises directly from modular inversion. Choose \(\sigma=\pm1\) and \(b\in\Z\) with \(-\sigma p\bar p-bq=1\). The matrix with rows \((\sigma\bar p,b)\) and \((q,-p)\) sends \(p/q+i\beta/q\) to \(\sigma\bar p/q+i/(q\beta)\). Parity identifies the two signs of the real part. This accounts for the real characters \(\cos(2\pi pJ/q)\) at integer spin.
+
+Use the radial coordinate \(\Delta(t)=2\alpha(1+t^2)\) and the Hankel transform
+\[
+ \Hank_a f(z)=2a\int_0^\infty f(t)J_0(2atz)t\dd t .
+\]
+Here \(J_0\) and \(I_0\) are the ordinary and modified Bessel functions of order zero. For \(\nu=p/q\) set \(\theta_\nu=2\pi p/q\), \(a_\nu=A/q\),
+\(s_1=\sqrt{1-1/(2\alpha)}\), \(s_2=\sqrt{1-1/\alpha}\), and
+\begin{equation}\label{eq:V}
+ V(t)=I_0(2At)-2I_0(2As_1t)+I_0(2As_2t).
+\end{equation}
+
+\begin{definition}[Arithmetic test]\label{def:cusp}
+Use real continuous radial coefficients \(f_\nu\) on \(\halfline\), with
+\(\int_0^\infty |f_0(t)|V(t)t\dd t<\infty\), where \(0\) denotes \(0/1\). Impose the pointwise crossing relations
+\[
+ \Hank_{a_\nu}f_{\bar\nu}(t)=-f_\nu(t)\quad(t\ge0).
+\]
+The integrals are understood in the ordinary Lebesgue sense. Write
+\(U_\nu=-\Hank_{a_\nu}f_{\bar\nu}\) for the crossed continuation. Require
+\begin{equation}\label{eq:cuspvac}
+ \sum_{\nu\in\mathcal C_Q}
+ \bigl[U_\nu(i)-2\cos(\theta_\nu)U_\nu(i s_1)+U_\nu(i s_2)\bigr]>0 .
+\end{equation}
+A threshold \(D>0\) is feasible if such a family satisfies
+\begin{equation}\label{eq:F_allcusp}
+ \sum_{\nu\in\mathcal C_Q} f_\nu(t)\cos(\theta_\nu J)\ \ge\ 0
+ \qquad(t\ge0,\ \Delta(t)\ge D,\ J\in\Z,\ |J|\le\Delta(t)).
+\end{equation}
+Let \(G_Q(c)\) be the infimum over all positive feasible \(D\).
+\end{definition}
+
+At a dual pair the half-sum has Hankel eigenvalue \(-1\) and the half-difference has eigenvalue \(+1\). In \eqref{eq:cuspvac} the angle belongs to the evaluated cusp and the transformed coefficient to its partner. Positivity applies to the total vacuum. The real-radius test uses energies \(\Delta\ge2\alpha\). Restricting a physical test to these energies suffices for the obstruction, and the upper witnesses below have their thresholds strictly above \(2\alpha\). Cosine evenness accounts for both signs of the integer spin. Throughout, an empty feasible set has infimum \(+\infty\).
+
+\begin{theorem}[Arithmetic spin on all reduced cusps]\label{thm:allcusp}
+There are absolute constants \(C>0\) and \(c_1\) with the following properties. Write
+\[
+ B(c)=\frac{c-1}{\Lam}-C c^{1/3}(\log c)^{2/3}.
+\]
+\begin{enumerate}
+\item For \(c\ge c_1\) and every \(Q\ge1\), each feasible test \(D\) with \(L_Q\le D\) satisfies \(D\ge B(c)\).
+\item For \(c\ge c_1\), if \(L_Q\le G_Q(c)\) or \(L_Q\le(c-1)/12\), then \(G_Q(c)\ge B(c)\). For a varying \(Q=Q(c)\) satisfying either period bound eventually, \(\displaystyle\lim_{c\to\infty}c/G_{Q(c)}(c)=\Lam\).
+\item For every fixed \(\epsilon>0\), uniformly for all sufficiently large \(c\) and all integers \(1\le Q\le(1-\epsilon)\log c\),
+\[
+ G_Q(c)\ \ge\ \frac{c-1}{\Lam}-C c^{1/3}\bigl(\log(Qc)\bigr)^{2/3}.
+\]
+The reciprocal limit is \(\Lam\) for every fixed \(Q\), and for every function \(Q(c)\ge1\) eventually in this window. No monotonicity of \(Q(c)\) is required.
+\end{enumerate}
+\end{theorem}
+
+The distinction between the first two assertions persists even when witnesses exist. Enlarging a feasible test to \(\max(D,L_Q)\) always preserves its sign condition. The infimum over these enlarged tests is \(\max(G_Q(c),L_Q)\). A lower bound on this maximum permits \(G_Q(c)<B(c)\) when \(L_Q\ge B(c)\). Section~\ref{sec:arithmetic} shows how the stated period hypotheses justify taking the unrestricted infimum.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+
+\paragraph{Method.} The spinless slope \(\Lam\) was determined in \cite{Spinless}. Its optimality proof continues a functional to a strip and bounds the logarithm of its modulus by a harmonic function on the strip slit along two real rays, with the same loss \(c^{1/3}(\log c)^{2/3}\) \cite[\S6, Theorem~4]{Spinless}. Its attaining functional places zeros at the quantiles of the density \(\tfrac{4}{3\pi}\arcosh(\sinh\pi|x|)\) on the slits, through factors of modulus one on the edges of the strip, and moves them off the real axis by a detuning \cite[\S7, Theorem~5]{Spinless}. Sections~\ref{sec:slit}--\ref{sec:upper} adapt both constructions; the site density of Section~\ref{sec:upper} is that zero law up to normalization. What is added here is the reduction of a two-variable functional, or of a family indexed by cusps, to a one-variable slice to which a slit estimate applies (Sections~\ref{sec:continuous} and~\ref{sec:arithmetic}), the averaged form of the slit estimate in Lemma~\ref{lem:slit}, and the lifting of a radial witness to both classes. The witness of Section~\ref{sec:upper} removes an interval of sites and gives the limit without a rate.
+
+\paragraph{Earlier statements about spin.} Collier, Lin and Yin conjectured that the optimal bound from the full modular crossing equation has a large-\(c\) slope \(b_{\rm mod}\) with \(1/12\le b_{\rm mod}\le b_{\rm HFK}\), where \(b_{\rm HFK}\) is the spinless slope, and noted that their numerics could not resolve whether the two differ \cite[(2.26)]{CLY}. Afkhami-Jeddi, Hartman and Tajdini raised the possibility that spin gives a stronger bound reaching the threshold \((c-1)/12\) \cite{AHT}. Anous, Mahajan and Shaghoulian used \(S\)-invariance at independent left and right temperatures and report that they could not improve the bound on the dimension gap at large \(c\) \cite{AMS}, and Chiang et al.\ observed numerically, at fixed derivative order, a negligible difference between spinless and spinning bounds at large \(c\) \cite{CHHLRW}. The question of what replaces the extremal problem of \cite{Spinless} in the bootstrap with spin is listed as open there \cite[\S11.3]{Spinless}.
+
+Theorems~\ref{thm:main_CS} and~\ref{thm:allcusp} determine the slope for two classes of functionals. They do not determine \(b_{\rm mod}\). The functionals of \cite{CLY} depend on both conformal weights and are required to be nonnegative only at integer spin. Theorem~\ref{thm:main_CS} requires nonnegativity at all real spins, which is a smaller class of functionals. Theorem~\ref{thm:allcusp} keeps integer spin but allows dependence on spin only through the cosines in \eqref{eq:F_allcusp}, with an explicit period condition for the optimized-gap result. The logarithmic cutoff is one sufficient regime.
+
+\paragraph{Other claims near the threshold.}
+Gliozzi's elliptic-point argument \cite{Gliozzi1} compares a truncated spectrum with a larger number of signed moment equations. The later argument \cite{Gliozzi2} uses Cardy asymptotics to control the truncation. A tail estimate for each fixed moment order does not by itself give an estimate uniform up to orders growing with the number of retained levels. Neither argument supplies a single test with the exterior sign in Definition~\ref{def:cusp}.
+
+Tierz \cite{Tierz} treats a scalar problem and an odd-spin problem separately. The scalar estimate assumes a spectrum of scalar nonvacuum primaries, as discussed in \cite{Perlmutter}. For the odd-spin projection, the proposed phase \(e^{2\pi iJ/3}\) has the same value at \(J=0\) and \(J=3\). A linear combination of powers of that phase alone cannot project onto parity. The stated phase argument therefore does not establish the projected crossing relation used there. Our cosine basis includes parity at denominator two. Its use still requires pointwise positivity of the full cusp sum and a positive total signed vacuum.
+
+Perlmutter \cite{Perlmutter} gives a near-threshold bound under a logarithmic spectral-rigidity hypothesis, allowing one exceptional scalar-gap value at each sufficiently large \(c\). Chang, Liu and Ma \cite{CLM} construct modular-invariant spectra with integer spins and positive integer degeneracies whose gap is \((1+\kappa)(c-1)/12\) for sufficiently small fixed \(\kappa>0\). These are torus spectra. Their gaps for small \(\kappa\) are compatible with our coefficient \(1/\Lam\). Our results determine the performance of the two stated test classes. Inferring an extremal spectrum of an actual conformal field theory would require additional information.
+
+\paragraph{Priority.} We searched arXiv, INSPIRE, Hexagon and Zenodo through 6 December 2026. We found no earlier determination of the slope for either test class. The spinless result, its method and its leading constant precede the present work.
+
+\section{The slit estimate}\label{sec:slit}
+
+The obstruction in each problem compares the size of a holomorphic function at an interior point with its weighted mass on a moving pair of slits. Take the unit strip \(|\Im w|<1\), cut along the real rays \(|x|\ge s\), and view its boundary from \(0\le m<s\). For even data, denote by \(k(m,s,x)\dd x\), \(x>s\), the combined harmonic measure of the two slits. Define the physical potential by its first moment
+\[
+ H_s(m)=-2\int_s^\infty x\,k(m,s,x)\dd x .
+\]
+This selects the Poisson extension of the slit data \(-2|x|\) with zero horizontal-wall data. The extension has at most linear growth.
+
+\begin{lemma}\label{lem:slit}
+Put \(a=\sinh(\pi s/2)\), \(v=\cosh(\pi s)\), \(c_m=\cosh(\pi m)\), and \(b^2=(v-c_m)/(1+c_m)\). The slit mass is \((2/\pi)\arctan(1/b)\), and
+\begin{align}
+ \int_m^x k(m,s,x)\dd s&\le1\quad(x>m),\label{eq:row}\\
+ H_s(m)+2m&\le (8/\pi^2)b\log a\quad(0<s\le s_*).\label{eq:potential}
+\end{align}
+Consequently there is an absolute \(\kappa>0\) such that on \(s_*/2\le s\le s_*\),
+\(H_s(m)+2m\le-\kappa(s_*-s)\sqrt{s-m}\).
+\end{lemma}
+
+\begin{proof}
+On the folded slit boundary set \(y^2=(\cosh(\pi x)-v)/(\cosh(\pi x)+1)\).
+The interval \(0<y<1\) carries the density \(2b/[\pi(b^2+y^2)]\). To see the folding, pass from a disk variable \(d\) to \(w=(2/\pi)\log((1+d)/(1-d))\). An even holomorphic function of \(w\) descends to a function of \(d^2\). For \(\Im\zeta>0\) take
+\[
+ P=\sqrt{\frac{1+v}{2(1-\zeta^2)}},\qquad d^2=\frac{P-1}{P+1}.
+\]
+The positive-real-part branch gives \(|d^2|<1\). At \(\zeta=ib\) it gives \(w=m\) up to sign. The intervals \(|\zeta|<1\) on the real boundary map to the slits and the remainder to the horizontal walls. The Poisson kernel at \(ib\), folded by symmetry, gives the stated density and mass. Differentiating the substitution with \(u=\cosh(\pi x)\) gives
+\[
+ k(m,s,x)=\frac{\sqrt{(v-c_m)(1+c_m)(u-1)}}{(u-c_m)\sqrt{u-v}}
+ \le\frac{\sinh(\pi s)}{\sqrt{v-c_m}\sqrt{u-v}} .
+\]
+Indeed \((v-c_m)(u-1)\le(u-c_m)(v-1)\) and
+\((v-c_m)(1+c_m)\le(u-c_m)(v+1)\).
+Integration in \(v\) bounds the row by
+\(\pi^{-1}\int_{c_m}^u[(v-c_m)(u-v)]^{-1/2}\dd v=1\).
+
+For the first moment write \(q=\sqrt{1+a^2}\) and
+\[
+ U(t)=\log(q+\sqrt{a^2+t})-\tfrac12\log(1-t),\qquad
+ P_b U=\frac{2b}{\pi}\int_0^1\frac{U(y^2)}{b^2+y^2}\dd y .
+\]
+The changes of variable give \(U(-b^2)=\pi m/2\) and \(U(y^2)=\pi x/2\). Hence \(V_b=(\pi/4)(H_s(m)+2m)=U(-b^2)-P_bU\). We bound \(V_b/b\) by its right limit at zero for \(0<b\le a\le1\). Split \(U=C_0+F+B\) where \(C_0=\log(q+a)\), \(B(t)=-\tfrac12\log(1-t)\). The constant contributes \(2C_0\arctan(b)/(\pi b)\le2C_0/\pi\). Concavity of the square root and logarithm gives \(F(t)\le dt\), \(d=1/[2a(q+a)]\), with \(F(y^2)\ge0\). The contribution of \(F\) minus its limit is bounded above by
+\[
+ \frac{F(-b^2)}b+\frac{2}{\pi}\int_0^1
+ \frac{b^2 F(y^2)}{y^2(y^2+b^2)}\dd y
+ \le-db+\frac{2db}{\pi}\arctan(1/b)\le0 .
+\]
+For \(B\), the full half-line Poisson integral of \(-\tfrac12\log|1-y^2|\) equals \(B(-b^2)\). Substituting \(y=b\tan t\) proves the identity by evenness and periodicity of \(\log|\cos t|\). The contribution of the omitted tail minus its limit thus has the sign of
+\[
+ \int_0^1 \frac{u^2}{1+b^2u^2}\log\frac{1-u^2}{u^2}\dd u .
+\]
+Pair \(u<1/\sqrt2\) with \(v_0=\sqrt{1-u^2}\). The coefficient of the positive logarithm becomes \(u[u/(1+b^2u^2)-v_0/(1+b^2v_0^2)]\le0\). All endpoint singularities here are integrable.
+
+It remains to evaluate the limit. It is \(2(C_0-I)/\pi\), where \(I=\int_0^1 [U(y^2)-C_0]\,\mathrm dy/y^2\). Set \(D_y=\sqrt{a^2+y^2}\). A primitive of \((\mathrm d U(y^2)/\mathrm dy)/y\) is
+\(\log(D_y+qy)-\log a-\tfrac12\log(1-y^2)\).
+Integration by parts up to \(R<1\), followed by \(R\uparrow1\), gives \(I=C_0-\log a\). This proves \eqref{eq:potential}. Finally, on \(s_*/2\le s\le s_*\), the difference-of-coshes identity gives \(b\ge c'\sqrt{s-m}\), and \(-\log a\ge1-a\ge(\pi/2)(s_*-s)\).
+\end{proof}
+
+We record how the slit moves. Fix \(s_*/2\le r<s_*\), let \(\ell=(s_*-r)/4\), and average over \(r+\ell\le s\le r+2\ell\). Suppose \(g\) is even, holomorphic and bounded by \(M\ge1\) on the strip, with continuous finite boundary traces, and \(m\in[0,r]\). If
+\(\int_{r+\ell}^\infty |g(x)|e^{2Ax}\dd x\le N\), then
+\begin{equation}\label{eq:jensen}
+ \log |g(m)|\le A\,\av_s H_s(m)+\log M+\log(1+N/\ell).
+\end{equation}
+Indeed the submean bound for \(\log|g|\) uses \(\log M\) on the walls. On the slits use
+\(\log|g(x)|\le\log(1+|g(x)|e^{2Ax})-2Ax\).
+The averaged slit measure has mass at most one. Add its missing mass at an atom where the logarithm has argument one, and apply Jensen and \eqref{eq:row}. Truncation of the subharmonic logarithm below and passage to the limit allow zeros. The smallest sampled slit begins at \(r+\ell\), so the integral from that point controls the average. The same estimate holds for a family of such functions with polynomial bounds for \(M,N\).
+
+\section{The continuous-spin obstruction}\label{sec:continuous}
+
+A diagonal restriction alone loses the Fourier eigenvalue. For example, in the Laguerre basis the identity
+\[
+ 2L_3^{(-1/2)}(x)=-\tfrac14 L_0^{(0)}(2x)+\tfrac18 L_1^{(0)}(2x)
+              +\tfrac12 L_2^{(0)}(2x)+\tfrac14 L_3^{(0)}(2x)
+\]
+exhibits even-degree components in the diagonal restriction of an odd-total-degree mode. Instead we select a translate of the diagonal by integration.
+
+Test the disk \(t_1^2+t_2^2\le2r^2\) with \(s_*/2\le r<s_*\), and denote its quadrant part by \(D_+\) and its quadrant exterior by \(E_+\). Write \(J=\int_{D_+}|F|W\). Feasibility at \(2\alpha(1+r^2)\) and \eqref{eq:signed} give \(0\le\int_{E_+}|F|W<J\). To bound the transform through \(J\), take the unit forward difference in each conformal weight. In momentum coordinates each shift replaces \(t\) by \(\sqrt{t^2+1/\alpha}\). The mixed difference \(\widetilde F\) has the continuation
+\begin{align*}
+ \widetilde F(z_1,z_2)&=-\frac{2A}{\pi}\int_{\halfline^2}
+  F(t_1,t_2)K(z_1,t_1)K(z_2,t_2)\dd t_1\dd t_2,\\
+ K(z,t)&=\cos(Atz)-\cos\bigl(At\sqrt{z^2+1/\alpha}\bigr).
+\end{align*}
+The cosine is even, so the square-root choice disappears. On \(|\Im z|\le1\) one has \(|K(z,t)|\le8 S(t)\). Here are details of the comparison. Write \(R=At\), \(R'=R\sqrt{1-1/\alpha}\). For \(u\ge0\), squaring a root shows \(|\Im\sqrt{z^2+u}|\le|\Im z|\). For \(t\ge1/(2\pi)\), \(R-R'\ge1\) and \(R'\ge2\sqrt2\), so \(2\cosh R\le 4S(t)\). At smaller \(t\), integration in \(u\) and \(\sin w/w=\frac12\int_{-1}^1e^{iyw}\dd y\) give \(|K|\le R\sinh R/(2\alpha)\), while \(S(t)\ge R\sinh R'/(2\alpha)\). The ratio of the sinhes is at most \((R/R')e^{R-R'}<5\). The limit at \(t=0\) is immediate. Thus \(|\widetilde F|\le C A J\) throughout the polystrip.
+
+The mixed difference also retains interior mass. Under the \(n\)-fold shift \(u_n(t)=\sqrt{t^2+n/\alpha}\) the weight acquires the Jacobian \(q_n(t)=u_n(t)S(t)/(tS(u_n(t)))\). Factoring \(S\) into two hyperbolic sines and using monotonicity of \(\sinh(vt)/t\) on the smaller factor gives
+\[
+ q_n(t)\le \exp\bigl[-\tfrac12 A(1+\sqrt{1-1/\alpha})(u_n(t)-t)\bigr].
+\]
+For \(0<t\le1,\ \alpha\ge100,\ n\ge1\), rationalization gives the upper bound \(e^{-11\sqrt n/2}\). Since \(2\log n\le(11/2)(\sqrt n-1)\) and \(e^{11/2}>210\),
+\[
+ \sum_{n\ge1}\sup_{0<t\le1}q_n(t)
+ \le\frac1{105}\sum_{n\ge1}\left(\frac1n-\frac1{n+1}\right)<\frac1{100}.
+\]
+Each coordinate of \(D_+\) is less than one. Telescoping on finite rectangles of shifts is justified in the limit by Fourier decay of \(F\), which follows from its cosine representation and the Riemann--Lebesgue lemma. If \(I,E\) are the interior and exterior masses of \(|\widetilde F|W\), the unshifted term and the sum of all shifted terms give \(J\le I+\tau(I+E)\), where \(\tau\le(1+1/100)^2-1\). The exterior is stable under increasing either coordinate, and \(S(t)/t\) is increasing. Applying the change of variables to each of the four terms gives \(E\le4J\). Hence \(I>J/3\).
+
+Put \(t_1=x+\delta,\ t_2=x-\delta\). The Jacobian is two, and exchange symmetry gives a second factor of two. With \(d=r/\sqrt2\) and \(s_0=\sqrt{r^2-\delta^2}\), write \(I_\delta,E_\delta\) for the line integrals of \(|\widetilde F|W\) over \([\delta,s_0]\) and \([s_0,\infty)\), respectively. Then \(\int_0^d I_\delta\dd\delta=I/4>J/12\) and \(\int_0^d E_\delta\dd\delta\le4J\). Since \(d\le1\), some section satisfies \(I_\delta>J/24\) and \(E_\delta\le96 I_\delta\). Otherwise integration of \(I_\delta\le J/24+E_\delta/96\) gives a contradiction. Fubini permits the section to be chosen with both integrals finite.
+
+The normalized slice \(g(w)=\widetilde F(w+\delta,w-\delta)/I_\delta\) is even and has \(\sup|g|\le C A\). Its interior weighted mass is one, so there is \(m\in[\delta,s_0]\) with \(|g(m)|e^{2Am}\ge1\), using \(W(x+\delta,x-\delta)\le e^{2Ax}\) and \(s_0-\delta\le1\). For \(x\ge r+\ell\) both arguments of \(S\) are at least \(\ell\). The identity
+\[
+ e^{-At} S(t)=\tfrac12(1-e^{-A(1+\sqrt{1-1/\alpha})t})
+                        (1-e^{-A(1-\sqrt{1-1/\alpha})t})
+\]
+gives \(W(x+\delta,x-\delta)\ge c'\ell^2e^{2Ax}\) when \(A\ell\ge1\). Thus the exterior line mass bounds \(\int_{r+\ell}^\infty |g|e^{2Ax}\dd x\le C/\ell^2\). This is enough in \eqref{eq:jensen}, since all sampled slits begin at or above \(r+\ell\). Combining the peak with Lemma~\ref{lem:slit} now yields
+\[
+ A\ell^{3/2}\le C\log(A/\ell).
+\]
+For \(A\ell\ge1\) the right side is \(O(\log A)\), and for \(A\ell<1\) the deficit \(s_*-r\) is already \(O(1/A)\). In either case \(s_*-r\le C(\log A/A)^{2/3}\).
+
+To pass from radii to feasible gaps, the middle range uses \(D=2\alpha(1+r^2)\) and \(s_*^2-r^2\le2s_*(s_*-r)\). A test below the range can be enlarged to \(r=s_*/2\); the resulting estimate bounds the entire deficit \(2\alpha(1+s_*^2)-D\) by the same order after increasing the absolute constant. Above the range the leading bound already holds. Since \(2\alpha(1+s_*^2)=(c-1)/\Lam\) and \(A\) is proportional to \(c-1\), taking the infimum proves the lower bound in Theorem~\ref{thm:main_CS}.
+
+\section{The arithmetic obstruction}\label{sec:arithmetic}
+
+Fix a feasible family. To exclude a test \(D\le2\alpha(1+r^2)\) in the critical range \(s_*/2\le r<s_*\), it suffices that \(L=L_Q\le2\alpha(1+r^2)\). This follows under either \(L\le D\) or \(L\le2\alpha\). Here \(L\le A\), and for each \(2\le q\le Q\) the coprime integers \(q-1,q\) divide \(L\). Thus \(q(q-1)\le L\) and \(q\le2\sqrt A\). All estimates below are uniform over this range.
+
+For \(t\ge r\), every residue \(0,\ldots,L-1\) lies in the physical spin window. The frequencies \(Lp/q\) are distinct integers in \([0,L/2]\). Averaging \eqref{eq:F_allcusp} over the residues gives \(f_0(t)\ge0\). Multiplying by any nonconstant cosine before averaging and using orthogonality gives
+\begin{equation}\label{eq:dom}
+ |f_\nu(t)|\le 2f_0(t)\qquad(t\ge r).
+\end{equation}
+Indeed the mean square of the cosine is \(1/2\), or \(1\) at frequency \(L/2\), and its absolute value is at most one. Define
+\[
+ D_0=\int_0^r |f_0|Vt\dd t,\qquad E_0=\int_r^\infty |f_0|Vt\dd t .
+\]
+The base vacuum \(v_0\) equals \(-2A\int_0^\infty f_0 Vt\dd t\), so \(v_0\le2A(D_0-E_0)\).
+
+Two bounds on the base weight will be useful. Angular averaging gives
+\[
+ V(t)=\frac{2}{\pi}\int_0^{\pi/2} S(\sqrt2t\cos\phi)S(\sqrt2t\sin\phi)\dd\phi .
+\]
+Indeed each product of the two coshes averages to \(I_0\) of the Euclidean length of its frequency vector. The identity proves positivity for \(t>0\). In a sector of width \(c'/\sqrt{1+At}\) around \(\pi/4\) both chiral factors are bounded below by a fixed multiple of their leading exponentials when \(t\ge s_*/2\). Their combined exponent is \(2At\cos(\phi-\pi/4)\ge2At-O(1)\). Thus
+\begin{equation}\label{eq:tailweight}
+ V(t)\ge c'\frac{e^{2At}}{\sqrt{1+At}},\quad
+ I_0(2At/q)\le C e^{-As_*/4}V(t),\quad
+ e^{2At}\le C\sqrt A\,tV(t)
+ \qquad(t\ge s_*/2,\ q\ge2).
+\end{equation}
+We also need a polynomial comparison for \(t\ge1/A\). The power series for \(I_0(2At)\) has terms \(w_n=(At)^{2n}/(n!)^2\). In \(V(t)\) the same terms carry multipliers
+\(\eta_n=1-2(1-1/(2\alpha))^n+(1-1/\alpha)^n\).
+Here \(\eta_0=\eta_1=0\), \(\eta_2=1/(2\alpha^2)\), and the multipliers increase from \(n=2\) by direct subtraction. When \(At\ge1\), \(w_0+w_1\le8w_2\), giving \(I_0(2At)\le C A^2 V(t)\). A looser polynomial power, as in the formal proof, gives the same logarithmic loss.
+
+\paragraph{The principal component.}
+Suppose \(D_0>0\) and \(E_0\le2D_0\). Set \(M_0=\int_0^\infty |f_0|I_0(2At)t\dd t\), finite by the preceding comparison and compact continuity. Its Hankel continuation is bounded by \(2AM_0\) since \(|J_0(z)|\le I_0(|\Im z|)\). The portion of \(M_0\) on \(t\le1/A\) is at most \(e^2M_0/A\), by this same bound on the real axis. Absorbing this term shows \(M_0\le C A^2(D_0+E_0)\) for all sufficiently large \(A\).
+For \(g=f_0/D_0\) the strip supremum is therefore polynomial in \(A\), and \eqref{eq:tailweight} bounds \(\int_r^\infty |g|e^{2At}\dd t\le C\sqrt A\). From \(V(t)\le2e^{2At}\), \(r<1\), and the unit interior mass of \(g\), some \(m\in[0,r]\) satisfies \(|g(m)|e^{2Am}\ge c'>0\). Equation~\eqref{eq:jensen} gives the same estimate \(s_*-r\le C(\log A/A)^{2/3}\) as for continuous spin.
+
+\paragraph{A nonprincipal component.}
+In the remaining case \(2D_0\le E_0\), so \(v_0\le-A E_0\). There are at most \(L\le A\) nonconstant terms in the vacuum sum. Its strict positivity selects a term \(v_\nu>0\) with \(E_0\le2v_\nu\), including when \(E_0=0\). Write \(a=A/q\) at its denominator. Of the two crossed coefficients choose \(h\) with larger Bessel mass
+\[
+ M=\int_0^\infty |h(t)|I_0(2at)t\dd t .
+\]
+These two masses are finite by \eqref{eq:dom}, \eqref{eq:tailweight} and compact continuity. Evaluating the crossed transform at the three vacuum nodes gives \(v_\nu\le 8aM\), because the absolute sum of the three coefficients is at most four. The continuation of \(h/M\) is bounded by \(2a\) on the strip. Its exterior Bessel mass is at most \(C e^{-As_*/4}E_0/M<1/2\) for large \(A\). Its interior Bessel mass therefore supplies a peak \(|h(m)|e^{2am}/M\ge c'\) at \(m\le r\). On the other hand,
+\[
+ \int_r^\infty |h(t)|e^{2At}\dd t/M\le C\sqrt A\, E_0/M\le C A^{3/2}.
+\]
+The exponent in this tail is \(2A\), whereas the peak exponent is \(2a\). Applying \eqref{eq:jensen} and dividing by \(a\) gives
+\[
+ 0\le \av_s\{qH_s(m)+2m\}
+          +O\!\left(\frac qA\log(A/\ell)\right).
+\]
+The slit mass is at least \(1/2\) because \(b\le1\), whence \(H_s(m)\le-s\). By \eqref{eq:potential}, \(H_s(m)+2m\le0\). Thus \(qH_s(m)+2m\le-s_*/2\). For \(\ell\ge1/A\) the error tends uniformly to zero since \(q\le2\sqrt A\). This excludes the nonprincipal alternative in that range. Smaller \(\ell\) already gives the desired radius error.
+
+These estimates also explain the integrability in Definition~\ref{def:cusp}. Given any finite \(Q,D\), all residues fit once \(\Delta(t)\ge\max(D,L_Q)\). Beyond that point \eqref{eq:dom} and the base vacuum mass ensure absolute integrability at all the crossed nodes. At Hankel argument zero the kernel is one, and continuity of the real transforms also follows by dominated convergence for ordinary integrable data. The proof uses no cancellation between divergent vacuum integrals.
+
+\paragraph{Taking the infimum.}
+The conversion of the radius bound to \(D\ge B(c)\) uses the same three ranges as in Section~\ref{sec:continuous}. For \(L_Q\le2\alpha\) it applies to every feasible test. For \(L_Q\le G_Q(c)\), each feasible threshold satisfies \(L_Q\le G_Q(c)\le D\), even if the optimum is never attained. This proves the quantitative assertions under both period hypotheses.
+
+For fixed \(Q\), \(L_Q\le2\alpha\) eventually. For \(0<\epsilon<1\), put \(x=(1-\epsilon)\log c\) and choose \(1-\epsilon<\gamma<1\). The prime number theorem in the form \(\psi(x)/x\to1\), together with \(\log L_Q=\psi(Q)\), gives
+\[
+ Q\le x\quad\Longrightarrow\quad
+ \log L_Q\le\psi(x)\le\gamma\log c,\qquad
+ L_Q\le c^\gamma\le(c-1)/12
+\]
+for all sufficiently large \(c\). For \(\epsilon\ge1\) the window has no positive cutoffs at large \(c\). Finally \(\log c\le\log(Qc)\) for \(Q\ge1\), which gives the stated uniform loss.
+
+\section{A radial witness for the reverse inequality}\label{sec:upper}
+
+A witness at each fixed accuracy suffices to bound an infimum. This freedom allows us to omit a short interval of sites from an infinite product. The omitted interval makes the signed vacuum positive after projection; a separate dilation controls the sign at every energy beyond the trial gap.
+
+Use \(D_c=c-1\), \(e=s_*/2\), \(a=2\pi/3\), and excess energy \(E=\Delta-2\alpha\). In this section the energy transform is
+\[
+ (\mathcal T h)(E)=2\pi\int_0^\infty h(T)J_0(4\pi\sqrt{ET})\dd T .
+\]
+This is the planar Fourier transform on radial data with \(E=|u|^2/2\). For a negative eigenfunction \(g\), the signed vacuum is \(-2\pi\int_0^\infty g(E)W_c(E)\dd E\), where
+\(W_c(E)=V(\sqrt{E/(2\alpha)})\).
+We construct a negative eigenfunction \(g\) of \(\mathcal T\).
+
+\subsection{The site density and its potential}
+
+On \(y\ge e\) let
+\[
+ \rho(y)=\frac{2}{3\pi}\arcosh(\sinh\pi y),\qquad N(y)=\int_e^y\rho(v)\dd v .
+\]
+The density is positive above \(e\), grows linearly at infinity and satisfies \(\rho(y)\le2y/3\). For \(0\le\eta<1/2\) put
+\[
+ F_\eta(t)=\log\frac{\cosh\pi t+\cos\pi\eta}{\cosh\pi t-\cos\pi\eta},
+ \qquad K_\eta(x,y)=F_\eta(x-y)+F_\eta(x+y).
+\]
+The logarithmic singularity for \(\eta=0\) is locally integrable. We need the identity
+\begin{equation}\label{eq:sitepotential}
+ \int_e^\infty K_0(x,y)\rho(y)\dd y=ax\qquad(x\ge e).
+\end{equation}
+
+To evaluate it, write \(X=\cosh\pi x\),
+\(L(q,t)=\log[(\cosh t+q)/|\cosh t-q|]\), and
+\(B(q)=\int_0^\infty L(q,t)\dd t\). For \(0<q<1\), differentiating the integrand and substituting \(v=\sinh t\) gives
+\(B'(q)=\int_0^\infty2\dd v/(1-q^2+v^2)=\pi/\sqrt{1-q^2}\).
+For \(q=\cosh b\ge1\), factor the hyperbolic functions to obtain
+\(L(q,t)=j(t-b)+j(t+b)\) with \(j(v)=-\log|\tanh(v/2)|\). Evenness gives \(B(q)=\int_\R j=\pi^2/2\), by the series \(j(v)=2\sum_{n\ge0}e^{-(2n+1)v}/(2n+1)\) for \(v>0\). Thus \(B(q)=\pi\arcsin(\min(1,q))\).
+
+For \(y\ne x\) we have \(K_0(x,y)=2L(X,\pi y)\). The integral representation
+\[
+ \arcosh z=\int_1^z \frac{z\,\mathrm ds}{s\sqrt{z^2-s^2}}
+ \qquad(z=\sinh\pi y\ge1)
+\]
+allows us to apply Tonelli's theorem. Substituting \(\cosh\pi y=\sqrt{1+s^2}\cosh t\) gives
+\begin{align*}
+ \int_e^\infty L(X,\pi y)\arcosh(\sinh\pi y)\dd y
+ &=\int_1^\infty\frac{B(X/\sqrt{1+s^2})}{\pi s}\dd s\\
+ &=\int_0^{\pi/2}\!\left[\tfrac12\log(X^2-\sin^2\theta)-\log\sin\theta\right]\dd\theta .
+\end{align*}
+For the second equality express the clipped arcsine as the length of the angles with \(\sin\theta<X/\sqrt{1+s^2}\), then integrate \(\mathrm ds/s\). Here \(X\ge\sqrt2\). The factorization
+\(X^2-\sin^2\theta=(e^{2\pi x}/4)|1+e^{-2\pi x}e^{2i\theta}|^2\)
+makes the oscillating logarithm have zero integral by its absolutely convergent series. Using \(\int_0^{\pi/2}\log\sin\theta\dd\theta=-(\pi/2)\log2\), the last integral equals \(\pi^2x/2\). Restoring the factor \(4/(3\pi)\) gives \eqref{eq:sitepotential}.
+
+\subsection{Opening an interval in the product}
+
+Fix an exterior location \(b>e\), and take \(e<p<z<b\). For a small width \(w>0\), omit the sites in \(H=[p-w,p+w]\subset(e,z)\). At scale \(d>0\) the full sites are
+\(y_n=N^{-1}((n+7/4)/d)\), \(n=0,1,\ldots\). At each retained site set \(Z_n=\cosh(\pi(y_n+i\eta))\), with fixed \(0<\eta<1/2\), and form
+\[
+ P_d(X)=\prod_{y_n\notin H}
+ \frac{(X-Z_n)(X-\overline Z_n)}{(X+\overline Z_n)(X+Z_n)} .
+\]
+Each half-plane factor has modulus at most one on \(\Re X\ge0\). The paired factor differs from one by \(O_K(e^{-\pi y_n})\) on a fixed compact set \(K\). Since \(N(y)\le y^2/3\), the errors are summable. The product is holomorphic in the open right half-plane and continuous on its closure. At real \(X=\cosh\pi x\) each pair is positive and its logarithm is \(-K_\eta(x,y_n)\).
+
+Put \(U(x)=\int_{[e,\infty)\setminus H}K_\eta(x,y)\rho(y)\dd y\). Uniformly in \(x\ge e\) and \(d>0\),
+\begin{equation}\label{eq:mesh}
+ |\log P_d(\cosh\pi x)+dU(x)|\le C_\eta .
+\end{equation}
+Indeed \(F_\eta\) is even, decreasing on the positive ray and bounded by \(F_\eta(0)\). Its two translates restricted to the retained sites have total variation bounded by a constant times \(F_\eta(0)\), uniformly in \(x\). In the coordinate \(dN(y)\), compare the integral on each unit cell to its three-quarter sample. The sum of the errors is bounded by the total variation, and the missing first sample costs at most \(2F_\eta(0)\).
+
+Write \(I=[p-w/2,p+w/2]\). By choosing the width and detuning we obtain, with \(0<\gamma<a\) as small as desired,
+\begin{align}
+ U(x)&\le ax &&(x\ge e),\nonumber\\
+ U(x)&\ge(a-\gamma/2)x &&(x\ge z),\label{eq:profile}\\
+ U(x)&\le(a-3\gamma)x &&(x\in I).\nonumber
+\end{align}
+Here the first inequality holds by positivity and \eqref{eq:sitepotential}. To prove the others, first enclose \(H\) in a fixed interval \(H_0\Subset(e,z)\), on which \(0<m\le\rho\le M\). For \(x\ge z\) the deleted undetuned integral is bounded by \(Cwx\), since the displacement from \(H_0\) is bounded away from zero. On \(I\) it is at least \(2wm F_0(2w)\). Set \(\gamma=2(C+1)w\); as \(w\downarrow0\), \(F_0(2w)\to\infty\), so the latter bound exceeds \(3\gamma\sup H_0\). Finally the smoothing loss divided by \(x\), uniformly for \(x\ge e\), is bounded by
+\[
+ \tfrac43\int_\R (1+|t|/e)\,[F_0(t)-F_\eta(t)]\dd t .
+\]
+This follows from \(\rho(y)\le2y/3\) applied to each translate. Dominated convergence makes this bound smaller than \(w\), because \(F_0\) has an integrable logarithm at zero and exponential decay at infinity. These choices give \eqref{eq:profile}.
+
+\subsection{Projection, exterior sign and vacuum}
+
+Fix \(0<s<1\), put \(r_0=1-\gamma/a>0\), \(d=D_c/(r_0^2s^2)\) and \(x=s\sqrt{3E/d}\). With \(X=\cosh\pi x\), \(Z=\cosh\pi z\), take
+\begin{equation}\label{eq:seed}
+ h(E)=\frac{2}{1+X}\frac{X-Z}{X+Z}P_d(X),\qquad
+ g(E)=\tfrac12(h(E)-\mathcal T h(E)).
+\end{equation}
+For \(x\ge b\), the rational sign factor has a positive lower bound. Equations \eqref{eq:mesh} and \eqref{eq:profile} give \(h(E)\ge c_0'e^{-(ad+\pi)x}\). The return satisfies the uniform estimate
+\begin{equation}\label{eq:return}
+ |\mathcal T h(E)|\le C(d/s^2)e^{-ad x/s^2}\qquad(x\ge0).
+\end{equation}
+For its normalization set \(K=d/(3s^2)\), so \(E=Kx^2\). Polar integration expresses the return as \(2K\) times the plane Fourier integral at wave number \(4\pi Kx\). The complexified radial seed in a variable \(v\) has modulus at most \(2/|1+\cosh\pi v|\le4e^{-\pi|\Re v|}\) for \(|\Im v|\le1/2\). One may therefore shift the longitudinal coordinate \(\xi\) of the plane integral by \(i/2\), choosing the Fourier sign accordingly. For real transverse \(y\), the square root of \(y^2+(\xi+it)^2\) has \(|\Im v|\le|t|\) and \(|\Re v|\ge\sqrt{y^2+\xi^2}-1/2\) for \(|t|\le1/2\). Evenness removes the branch choice, and the bounds give an integrable majorant in \((\xi,y)\). First shift by less than \(1/2\) and then pass to the limit. The contour factor \(e^{-2\pi Kx}\) proves \eqref{eq:return}. For fixed \(b,s\), the return-to-seed ratio on \(x\ge b\) is at most
+\(C' d\exp[-(ad(s^{-2}-1)-\pi)b]\) once the coefficient of \(b\) is positive. It tends to zero. Thus \(g(E)>0\) simultaneously on this whole half-line.
+
+For the vacuum let \(v=4\pi\sqrt{ED_c/12}=a r_0d x\). We have \(0\le W_c(E)\le4e^v\). On \(I\), for any fixed \(\lambda\in(0,1)\) and large \(D_c\),
+\(W_c(E)\ge c_\lambda D_c^{-4}e^{(1-\lambda)v}\).
+Indeed the radial coordinate \(t=2x/(r_0s^2)\) is bounded away from zero on \(I\); use the polynomial comparison after \eqref{eq:tailweight} and integrate \(e^{v\cos\theta}\) on a sector with \(\cos\theta\ge1-\lambda\). The seed is negative for \(x<z\), and on \(I\) the rational prefactors have magnitudes bounded below. Thus
+\[
+ -h(E)W_c(E)\ge c' D_c^{-4}
+       \exp\!\left([2\gamma-\lambda(a-\gamma)]d x\right)\qquad(x\in I).
+\]
+Choose \(\lambda\) so the bracket exceeds \(\gamma\). Integration over \(I\) gives a negative seed moment of magnitude at least \(c''dD_c^{-4}e^{\gamma d\min I}\). The positive part of the seed moment occurs at \(x\ge z\) and is bounded by \(C d\int_z^\infty xe^{-(\gamma/2)dx}\dd x\). The absolute return moment is at most \(C'd^2\int_0^\infty x e^{-a(s^{-2}-r_0)dx}\dd x=O(1)\). This proves strict positivity of the signed projected moment in \eqref{eq:seed}.
+
+The upper estimates in \eqref{eq:profile}--\eqref{eq:return} give the seed and its return an exponential surplus over \(e^{-a r_0d x}\) proportional to \(d x\) for \(x\ge z\). For large \(d\) the surplus exceeds \(\pi\sqrt{3E/D_c}\); continuity handles the compact part at each charge. In particular
+\[
+ |g(E)|\le M_c\exp\!\left[-(2\pi D_c/3+\pi)\sqrt{3E/D_c}\right]\quad(E\ge0).
+\]
+The planar seed and its Fourier transform are integrable. Fourier inversion on the even, continuous radial seed therefore yields \(\mathcal T g=-g\) pointwise. This verifies the eigenvalue and the signed vacuum for the same function whose exterior sign was established above.
+
+\paragraph{Lifting the witness.}
+In the two-variable class use \(F(t_1,t_2)=g(\alpha(t_1^2+t_2^2))\). Angular integration identifies its cosine transform with \(\mathcal T g\) at the same energy, and \eqref{eq:signed} becomes \(-2\pi\int gW_c\). Since \(|t_1|+|t_2|\le4\sqrt{3E/D_c}\), the tail gives the strict exponential margin in Definition~\ref{def:admissible}, for example with \(\delta=\pi/8\). In the cusp class take \(f_0(t)=g(2\alpha t^2)\) and all other coefficients zero. The substitution \(E=2\alpha t^2\) sends \(2A\,t\dd t\) to \(2\pi\dd E\), matching the eigenrelation and the signed vacuum at every cutoff.
+
+Both witnesses have threshold \(2\alpha+db^2/(3s^2)\), with
+\[
+ \frac{2\alpha+db^2/(3s^2)}{D_c}
+ =\frac1{12}+\frac{b^2}{3r_0^2s^4}.
+\]
+For each required accuracy choose \(b\downarrow e\), \(s\uparrow1\) and then \(\gamma\downarrow0\) in the profile construction. Fix these choices before taking \(c\to\infty\). The right side approaches \(1/12+e^2/3=1/\Lam\). This proves the upper estimate for every sufficiently large real charge at each accuracy. The witnesses give eventual finiteness. The lower estimates, divided by \(c\), tend to \(1/\Lam>0\) in the regimes of Theorems~\ref{thm:main_CS} and~\ref{thm:allcusp}. Squeezing and taking reciprocals proves both limiting assertions.
+
+\section{Scope and formal verification}
+
+The arithmetic proof uses unitarity only on integer spins. It isolates the mean coefficient by fitting a full set of residues inside the spin window. The logarithmic cutoff is a sufficient consequence of the growth of \(\lcm(1,\ldots,Q)\). For a varying cutoff outside the two period hypotheses, the bound on individual period-covering tests leaves the unrestricted infimum undetermined.
+
+There is a geometric reason to distinguish dimension gaps from twist-dependent gaps. For \(\Delta-\xi|J|\) with \(0\le\xi<1\), the real first-octant boundary in the same coordinates has the form
+\[
+ (x-\xi\delta)^2+(1-\xi^2)\delta^2=r^2 .
+\]
+Its largest slice endpoint is \(r/\sqrt{1-\xi^2}\), attained at \(\delta=\xi r/\sqrt{1-\xi^2}\). The shape degenerates at \(\xi=1\). The two verified endpoints here concern the dimension gap \(\xi=0\).
+
+The Lean~4 proofs take the infima in the extended nonnegative reals and impose the signed vacuum conditions of Definitions~\ref{def:admissible} and~\ref{def:cusp}. The radial witnesses prove eventual finiteness in both classes. The positive asymptotic lower bounds then justify passage to the real reciprocal in the regimes of Theorems~\ref{thm:main_CS} and~\ref{thm:allcusp}.
+
+\section*{Use of AI tools}
+The results were obtained with the author's own custom harness built on various AI models. Working under the author's direction, the harness found the proofs, wrote the Lean formalization, and drafted the manuscript. The author checked the arguments and the correspondence between the Lean statements and the theorems stated here, and takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Hellerman}
+S.~Hellerman, \emph{A universal inequality for CFT and quantum gravity}, \href{https://arxiv.org/abs/0902.2790}{arXiv:0902.2790}.
+\bibitem{FriedanKeller}
+D.~Friedan and C.~A.~Keller, \emph{Constraints on 2d CFT partition functions}, \href{https://arxiv.org/abs/1307.6562}{arXiv:1307.6562}.
+\bibitem{HMR}
+T.~Hartman, D.~Maz\'a\v{c} and L.~Rastelli, \emph{Sphere packing and quantum gravity}, \href{https://arxiv.org/abs/1905.01319}{arXiv:1905.01319}.
+\bibitem{Spinless}
+Claude (Anthropic), \emph{The spinless modular bootstrap at large central charge}, Theorem~5, November 2026. \href{https://hexagonmath.org/pdf/2611.00174v1}{Hexagon 2611.00174v1}.
+\bibitem{CLY}
+S.~Collier, Y.-H.~Lin and X.~Yin, \emph{Modular bootstrap revisited}, \href{https://arxiv.org/abs/1608.06241}{arXiv:1608.06241}.
+\bibitem{AHT}
+N.~Afkhami-Jeddi, T.~Hartman and A.~Tajdini, \emph{Fast conformal bootstrap and constraints on 3d gravity}, \href{https://arxiv.org/abs/1903.06272}{arXiv:1903.06272}.
+\bibitem{AMS}
+T.~Anous, R.~Mahajan and E.~Shaghoulian, \emph{Parity and the modular bootstrap}, SciPost Phys.\ 5 (2018) 022, \href{https://arxiv.org/abs/1803.04938}{arXiv:1803.04938}.
+\bibitem{CHHLRW}
+L.-Y.~Chiang, T.-C.~Huang, Y.-t.~Huang, W.~Li, L.~Rodina and H.-C.~Weng, \emph{The geometry of the modular bootstrap}, \href{https://arxiv.org/abs/2308.11692}{arXiv:2308.11692}.
+\bibitem{Gliozzi1}
+F.~Gliozzi, \emph{Modular bootstrap, elliptic points, and quantum gravity}, Phys.\ Rev.\ Research 2 (2020) 013327, \href{https://arxiv.org/abs/1908.00029}{arXiv:1908.00029}.
+\bibitem{Gliozzi2}
+F.~Gliozzi, \emph{Three-dimensional quantum gravity according to ST modular bootstrap}, \href{https://arxiv.org/abs/2007.00684}{arXiv:2007.00684}.
+\bibitem{Tierz}
+M.~Tierz, \emph{Finite Gauss-sum modular kernels: scalar gap and a pure AdS\(_3\) gravity no-go theorem}, \href{https://arxiv.org/abs/2512.00361}{arXiv:2512.00361}.
+\bibitem{Perlmutter}
+E.~Perlmutter, \emph{The spectral edge at large central charge and black hole statistics}, \href{https://arxiv.org/abs/2610.31413}{arXiv:2610.31413}.
+\bibitem{CLM}
+C.-M.~Chang, R.~Liu and W.-J.~Ma, \emph{Large gaps and BTZ entropy in modular spectra with positive integer degeneracies}, \href{https://arxiv.org/abs/2609.39930}{arXiv:2609.39930}.
+\end{thebibliography}
+\end{document}

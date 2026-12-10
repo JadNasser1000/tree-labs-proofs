@@ -1,0 +1,7 @@
+Ray111.cyclicFiveValid
+Ray111.no_single_X
+Ray111.no_tree_ray111_of_cyclic
+Ray111.no_tree_ray111
+Ray111.S111N_eq_row111
+Ray111.row111_covers
+Ray111.S111N_compl

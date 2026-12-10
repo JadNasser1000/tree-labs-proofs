@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={Two six-party holographic entropy rays with no weighted-tree realization, even with repeated boundary labels}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\HHR}{He--Hubeny--Rota}
+
+\title{Two six-party holographic entropy rays with no \mbox{weighted-tree} realization, even with repeated boundary labels}
+\author{Jad Nasser}
+\date{\small Tree obstructions for \#111 and \#207 proved 28 November 2026. Ring results proved 30 November.\\
+Obstructions formally verified 30 November. Six-label tree formally verified 1 December.\\
+Manuscript revised 10 December 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two six-party entropy rays in the catalogue of He, Hubeny and Rota require a cycle. We prove that neither \#111 nor \#207 has a realization by a finite tree with nonnegative edge weights, even when each party may label arbitrarily many vertices. For \#111 we merge two parties and use five-party entropy inequalities to rule out a tree for the original ray. For \#207 we prove a sharp threshold: the cut profile of an equal-weight ring with one pendant per label has no tree realization for any $n\ge7$, whereas the six-label ring admits one. Lean~4 proofs verify the two representative rays against the catalogue and establish the ring obstruction and the six-label construction.
+\end{abstract}
+
+\section{Problem and results}
+
+A graph model assigns an entropy to a set of boundary labels by finding the least weight of a cut that separates those labels from their complement. A cycle in one model need not be present in another model with the same cut values. Even a tree can have several boundary vertices carrying the same label. Can such repetitions eliminate a cycle?
+
+He, Hubeny and Rota~\cite{HHR} gave graph models for 150 of the 208 six-party extreme-ray orbits in their catalogue of the subadditivity cone compatible with strong subadditivity. Of those models, 148 are trees. The representatives for orbits \#111 and \#207 each contain a cycle. The authors asked whether a tree could reproduce all the cut values for either ray, allowing arbitrary repetitions of the boundary labels~\cite[abstract and \S\S5.3, 6]{HHR}. Both answers are negative.
+
+Let $\mathcal L=\{A,B,C,D,E,F,O\}$, with $O$ the purifier. A six-party entropy vector $S$ assigns a value $S(I)$ to each $I\subseteq\mathcal L$, with $S(I)=S(\mathcal L\setminus I)$ and $S(\emptyset)=0$. Thus the $63$ nonempty subsets of $\{A,\dots,F\}$ determine the vector.
+
+\begin{definition}
+A \emph{finite weighted-tree realization} of $S$ consists of a finite tree $G$ with edge weights $w\ge 0$ and a colouring of some vertices (the boundary vertices) by labels in $\mathcal L$. Every label is used at least once, and any label may be used any number of times. For $I\subseteq\mathcal L$, $S(I)$ must equal the minimum total weight of edges whose endpoints receive opposite spins, over all assignments of spins to vertices in which every $I$-coloured vertex has spin $1$ and every other coloured vertex has spin $0$.
+\end{definition}
+
+We use the orbit numbering of Table~4 and the graph models of Table~8 in~\cite{HHR}. The vectors below are the corresponding rows of Rota's six-party data file~\cite{RotaData}.
+
+\begin{theorem}[Orbit \#111]\label{thm:111}
+Let $S_{111}$ be row $111$ of Rota's six-party SSA-compatible extreme-ray file~\cite{RotaData}. No finite weighted-tree realization exists for any positive multiple of $S_{111}$, or of any permutation or purification of it.
+\end{theorem}
+
+\begin{theorem}[Orbit \#207]\label{thm:207}
+Let $S_{207}$ be row $207$ of the same file. No finite weighted-tree realization exists for any positive multiple of $S_{207}$.
+\end{theorem}
+
+In the order $A,B,D,F,O,E,C$, the labels of $S_{207}$ sit on a ring, and Theorem~\ref{thm:207} is the case $n=7$ of the following result (\S4.1).
+
+\begin{theorem}[Rings of seven or more labels]\label{thm:ring}
+Let $n\ge7$. No finite tree with nonnegative edge weights and a colouring of some of its vertices by labels in $\mathbb Z/n$ (each label used any number of times) has a minimum-cut function $S$ such that, for some $\lambda>0$ and all $i,t\in\mathbb Z/n$,
+\[
+\begin{aligned}
+ S(\{i\})&=\lambda, & S(\{i,i+1\})&=2\lambda,\\
+ S(\{i-1,i,i+1\})&=2\lambda, & S(\{t,t+2,t+3\})&=3\lambda .
+\end{aligned}
+\]
+The unit $n$-cycle with one unit pendant terminal per label has these values with $\lambda=1$.
+\end{theorem}
+
+\begin{proposition}[Six labels]\label{prop:six}
+The minimum-cut function of the unit $6$-cycle with one unit pendant terminal per label has a weighted-tree realization with repeated labels. So the bound $n\ge7$ in Theorem~\ref{thm:ring} cannot be lowered. This profile is ray~10 of the published five-party catalogue~\cite[Table~3]{HEC5} and row~8 of the reordered data file~\cite{HEC5data} up to relabelling. Tree realizations of all nineteen rays were given in~\cite[\S6, Fig.~12]{HHR22}. We include an explicit tree and its formal verification.
+\end{proposition}
+
+\paragraph{Relation to the tree conjecture.}
+The strong tree conjecture (C3) of Hern\'andez-Cuenca, Hubeny and Rota~\cite{HHR22} concerns nowhere-zero extreme rays of the holographic entropy cone. Both rays above qualify: their entropies are positive on every proper nonempty label set, they are extreme already in the larger subadditivity cone, and they have graph models. Each obstruction therefore gives a counterexample. The conclusion concerns the topology of a graph realizing specified cut values. It imposes no topological constraint on spacetime.
+
+At five parties every extreme ray has a tree model~\cite{HHR22}. At six parties, precisely orbits $1$--$44$ have tree models with a single vertex per party~\cite{HHR,HRhyp,HR}. The additional freedom to repeat labels is essential to the question about \#111 and \#207, also discussed in~\cite{HR25,HLO}. A bounded search found no tree for either ray~\cite{HECATE}. Our arguments exclude every finite tree, at any positive scale.
+
+Earlier counterexamples to (C3) use other rays. Ju and Czech~\cite{JC} gave seven-party examples using a pair of parties with positive mutual information. Every pair has zero mutual information on the two rays considered here. Lin~\cite[Theorem~6.1 and Appendix~A]{Lin} gave a six-party counterexample with this same vanishing property for orbit \#110. His argument uses a single occurrence of an interface label and a finite certificate excluding forests. For \#111 a different five-party vector provides the obstruction. For \#207 it comes from three consecutive labels on a ring. In searches through 6 December 2026 we found no earlier proof for either of these two orbits with repeated labels, or for the general ring obstruction.
+
+\section{Preliminaries on least minimum cuts}\label{sec:least}
+
+Fix a realization. For a set of boundary conditions, an \emph{optimal side} is the set of spin-$1$ vertices of a minimizing assignment. Write $c(U)$ for the total weight of edges leaving a vertex set $U$. Since $w\ge0$, the cut function is submodular edge by edge:
+\[
+ c(U)+c(V)\ \ge\ c(U\cap V)+c(U\cup V),\qquad c(U)+c(V)\ \ge\ c(U\setminus V)+c(V\setminus U).
+\]
+
+\begin{lemma}[Least sides]\label{lem:least}
+For each label set $Q$ there is an inclusion-smallest optimal side $M(Q)$. If $Q\subseteq R$ then $M(Q)\subseteq M(R)$. If $Q\cap R=\emptyset$ then $M(Q)\cap M(R)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Optimal sides for the same boundary condition are closed under intersection, by the first inequality. Given $Q\subseteq R$, the intersection $M(Q)\cap M(R)$ is admissible for $Q$ and the union is admissible for $R$. Optimality and the first inequality make the intersection optimal for $Q$, and minimality gives nesting. For disjoint $Q,R$ the second inequality makes each set difference optimal for its own boundary condition, and minimality gives disjointness.
+\end{proof}
+
+\section{The obstruction for orbit \#111}
+
+Merging $A$ and $B$ leaves a five-party ray that does admit a tree. The obstruction is more specific: no tree for the merged ray can carry its exterior label $X$ on just one vertex. We first prove this using five-party entropy inequalities. We then show that a tree for \#111 would have a branch realizing the merged ray with exactly one such vertex.
+
+\subsection{The data and a five-party ray}
+Give $A$ and $B$ mass $1$, and each element of $H=\{C,D,E,F,O\}$ mass $2$. Let $d(S)$ be the total mass of $S$. The representative $S_{111}$ equals $\min(d(S),12-d(S))$ except on the four bipartitions represented by the heavy triples
+\[ CDE,\quad CDF,\quad EFO,\quad DFO, \]
+where its value is $4$ instead of the weighted-star value $6$. For each such triple $Y$, $S(YA)=S(YB)=5$.
+
+Merge $A$ and $B$ into a single exterior label $X$ and divide all values by $2$. The result is a five-party vector $v$ indexed by the $31$ nonempty subsets of $H$. Its values are:
+\begin{itemize}
+\item $1$ on heavy singletons and $2$ on heavy pairs;
+\item $2$ on the four triples displayed above, and $3$ on the other heavy triples;
+\item $2$ on the five heavy quadruples, and $1$ on $H$.
+\end{itemize}
+
+\emph{Extremality.} Under the relabeling $A,B,C,D,E,O\mapsto C,D,X,E,F,O$, the vector $v$ equals row~5 of the five-party data file~\cite{HEC5data}. In Hern\'andez-Cuenca's published ordering its orbit is ray~16~\cite[Table~3]{HEC5}. Independently of that identification, $37$ valid five-party facet normals vanish on $v$ and have rank $30$ over $\mathbb Q$ in dimension $31$. Consequently, whenever graph vectors sum to a positive multiple of $v$, each is a nonnegative multiple of $v$. Equal colours may be identified, and missing colours may be added as isolated zero-entropy terminals, when applying the published inequalities. The rank is verified in Lean (\S\ref{sec:lean}); the identification with the catalogue ray, which the proof does not need, was checked by an exact script. The graph validity of the inequalities is taken from~\cite{HEC5}; the Lean proof does not rely on this, since it proves every inequality used here for all weighted graphs.
+
+\subsection{Pinning rigidity}
+
+\begin{lemma}\label{lem:pin}
+Let $z$ be a five-party graph vector with $z\ge kv$ coordinatewise for some $k>0$. Suppose $z=kv$ on the five heavy singletons, the ten heavy pairs and the four exceptional heavy triples. Then $z=kv$.
+\end{lemma}
+
+\begin{proof}
+For each of the six other heavy triples, subadditivity bounds $z$ above by the sum of its singletons, which is $3k$; the hypothesis gives the matching lower bound. That leaves the five heavy quadruples and $H$. Apply the following valid inequalities in order. In each row, the sum of entropies on the left is at least the sum on the right.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Valid inequality & Newly fixed\\\hline
+$CDE+CDF+DEF+DFO+EFO$ &\\
+\quad $\ge CD+E+DF+CDEF+FO+DEFO$ & $CDEF,\ DEFO$\\[2pt]
+$CDF+CO+DFO\ge C+DF+O+CDFO$ & $CDFO$\\
+$CDEF+CO+DEFO\ge C+DEF+O+CDEFO$ & $CDEFO$\\
+$F+CDEFO\ge CDEO$ & $CDEO$\\
+$D+CDEFO\ge CEFO$ & $CEFO$
+\end{tabular}
+\end{center}
+All five rows hold with equality at $kv$. In each row the left side and all previously fixed terms take their values at $kv$, and each unknown right-hand term is at least its value at $kv$. So equality holds for each such term. The first row is a purified five-party cyclic inequality. The next two are monogamy of mutual information for $(C,DF,O)$ and $(C,DEF,O)$. The last two are purified subadditivity. The five rows lie in the published facet orbits, and the Lean proof derives each of them for all weighted graphs by the contraction method.
+\end{proof}
+
+\subsection{A single \texorpdfstring{$X$}{X} vertex cannot root the coarse ray}
+
+\begin{lemma}\label{lem:onex}
+No finite tree realizing $kv$ with $k>0$ has exactly one vertex of colour $X$, even with arbitrary repetitions of the heavy labels.
+\end{lemma}
+
+\begin{proof}
+Suppose a realization exists, and choose one with the fewest edges among all positive multiples. If the $X$ vertex has several incident branches, conditioning on its prescribed spin makes the branches independent. Their vectors then sum to $kv$, so by extremality some branch with fewer edges realizes a positive multiple of $v$. Hence $X$ is a leaf. A single edge cannot realize five nonzero heavy singletons.
+
+Let the $X$ edge have weight $w$ and neighbour $u$. The $X$ singleton gives $w\ge k>0$. If $u$ is a heavy terminal, of colour $i$ say, split the tree at $u$. The vector of the single edge is $w$ on the sets containing $i$ and $0$ on the others, and it adds to the vector of the rest to give $kv$. By extremality it is a multiple of $v$; since $v$ is positive on the other heavy singletons, this forces $w=0$, a contradiction. So $u$ is uncoloured. Pin $u$ to the exterior spin and delete the old $X$ leaf, so that $u$ becomes the unique $X$ vertex. Call the new vector $z$. Conditioning on the old spin of $u$ gives, for every $S\subseteq H$,
+\[ kv(S)=\min\bigl(z(S),\ w+z(H\setminus S)\bigr), \]
+where the second alternative reverses all spins of the remaining tree. Hence $z\ge kv$. Whenever $v(S)\le v(H\setminus S)$, the second alternative strictly exceeds $kv(S)$, so $z(S)=kv(S)$. This applies to all heavy singletons, pairs and the four exceptional triples. Lemma~\ref{lem:pin} gives $z=kv$ on a tree with one fewer edge, contradicting minimality.
+\end{proof}
+
+\begin{remark}
+The hypothesis of a single $X$ vertex is necessary: an exact computation shows that a path with three bulk vertices and $X$ leaves at both ends realizes $2v$.
+\end{remark}
+
+\subsection{Normalizing a repeated-label realization}\label{sec:normalize}
+Suppose a finite tree realizes $S_{111}$. For each label $i$, take $U_i=M(\{i\})$ from Lemma~\ref{lem:least}. Contract each connected component of each $U_i$ to one vertex marked $i$. Components without an $i$ terminal can be removed at no increase of cost. For any query, the least optimal side contains the $U_i$ of the included labels and avoids all the others, so contraction preserves a minimizer for every query, and it preserves the tree.
+
+Replace each marked vertex by an unmarked site carrying a new leaf of its colour. The leaf edge gets the total weight that was incident to the site. Matching a site to its leaf is never worse, so all optimal values are preserved, and the leaf weights of colour $i$ sum to $S(i)$. This also handles zero weights.
+
+Call an unmarked vertex with positive $A$ or $B$ pendant weight an \emph{$X$ site}. Delete zero-weight terminal leaves, and prune the bulk tree until every bulk leaf carries positive heavy pendant weight. If an end site carries only $A/B$ pendant mass $t$ through a bulk edge of weight $w$, then $S(AB)=2\le w+2-t$, so $w\ge t$. In any optimal cut that separates the end site from its neighbour, moving the site to its neighbour saves $w$ and costs at most $t$ at the pendants. Thus every query retains an optimal cut after contraction. Repeat finitely.
+
+\subsection{The outermost \texorpdfstring{$X$}{X} site}
+Fix an exceptional triple $Y$ and an optimal cut for $Y$, of weight $4$. Changing only the $A$ boundary spins gives a cut for $YA$ of weight $4+1-2a$, where $a$ is the $A$-pendant weight already cut. Since $S(YA)=5$, we get $a=0$, and likewise for $B$. \emph{So in every minimizing cut for an exceptional triple, every positive $X$ site already has the exterior spin.}
+
+Coarsen $A,B$ to $X$ without halving; the vector is $2v$. Choose a positive $X$ site $r$ and pin it as an additional $X$ vertex. Pinning restricts cuts, so the pinned vector $z$ satisfies $z\ge2v$. Heavy singletons and pairs keep their values: isolating their pendants with all bulk sites exterior costs exactly $2$ or $4$. The four exceptional triples keep their values by the previous paragraph. Lemma~\ref{lem:pin} gives $z=2v$ for every choice of $r$.
+
+If there are several positive $X$ sites, take $r$ to be a leaf of the minimal subtree spanning them. Otherwise take the unique one. Then some branch at $r$ carries positive heavy pendant weight and contains no other positive $X$ site: either a heavy pendant at $r$ itself, or, after pruning, a direction away from the other $X$ sites that ends at a heavy-bearing bulk leaf. Split the pinned tree at $r$, keeping a copy of $r$ in each branch. The branch vectors add to $2v$. For each heavy $i$, the branch contributions to $S(i)$ are bounded by the $i$-pendant budgets, which sum to $2$, so each branch attains its budget. The chosen branch is therefore nonzero, and by extremality it is a positive multiple of $v$ whose only $X$ vertex is $r$. Lemma~\ref{lem:onex} forbids this. \qed
+
+Rescaling the weights by $1/\lambda$ reduces a positive multiple of the row to the normalization just treated. A permutation of the seven labels, including the purifier, can be undone on the tree colouring. The same reasoning applies to Theorem~\ref{thm:207}.
+
+\section{The ring obstruction and orbit \#207}
+
+Three consecutive labels define a window on the ring. If a tree reproduced the ring's cut values, the least cuts of these windows would assign each terminal the position of its label on the circle. A tree has no cycles, so those positions can be lifted to a line. The cut identities then force the leftmost position of positive singleton entropy to have entropy zero.
+
+We give the proof for the seven labels of \#207. For general $n\ge7$, use a circle of circumference $n$ and residues modulo $n$. After rescaling by $\lambda$, only the four cut families in Theorem~\ref{thm:ring} enter the argument. The dependence on $n\ge7$ occurs when placing the centres of overlapping windows in a single arc.
+
+\subsection{The seven-label cut profile}
+Index the seven labels by $\mathbb Z/7$ in the order $A,B,D,F,O,E,C$, and let $W_i=\{i-1,i,i+1\}$. Then $S_{207}$ is given by:
+\begin{itemize}
+\item every singleton costs $1$, and every pair costs $2$;
+\item a triple costs $2$ if it is some $W_i$, and $3$ otherwise;
+\item larger sets are determined by purity.
+\end{itemize}
+This is the cut profile of a bulk seven-cycle with unit edges and one unit pendant per vertex, and in particular it has the values of Theorem~\ref{thm:ring} with $n=7$ and $\lambda=1$. Lean checks the data table, purification symmetry and the four families of values in Theorem~\ref{thm:ring}, for both the row and the cycle at seven labels, and for the cycles at every $n\ge7$. A separate exact enumeration checks all $128$ label sets of the unit seven-cycle against the complete row and checks the graph realization in~\cite{HHR} at scale $2$.
+
+\subsection{Least cuts lift to a line}
+Assume a finite tree realizes $S_{207}$. Let $M_i=M(W_i)$, and for each vertex $v$ let $J(v)=\{i: v\in M_i\}$. Centres at cyclic distance at least $3$ have disjoint windows, so by Lemma~\ref{lem:least} they cannot both lie in $J(v)$. Hence every nonempty $J(v)$ lies in an arc of length at most $2$. Map $v$ to the midpoint $\theta(v)$ of a shortest such arc, on a circle of circumference $7$ (empty signatures map to $0$). A terminal of colour $k$ lies in exactly the windows centred at $k-1,k,k+1$, so $\theta=k$.
+
+Map each edge to a shortest arc between its endpoints' angles. On a tree, these displacements lift to positions $\ell(v)\in\mathbb R$. If an edge lies inside $M_i$, both endpoint angles lie in the arc $[i-1,i+1]$, which is shorter than half the circle, so its displacement stays in that arc. Therefore each connected component of $M_i$ lifts into a single interval $[n-1,n+1]$ with $n\equiv i\pmod7$. In particular every component of $M(\{k\})$ lifts to a single integer $n\equiv k$.
+
+\subsection{Lifted entropies}
+Group terminals by lifted integer position and treat positions as labels. Let $s(F)$ be the min-cut of a set $F$ of positions, and let $d_n=s(\{n\})$. Then $s$ is symmetric and submodular. Partitioning $M_i$ by the intervals of its components, and combining this with subadditivity, gives
+\begin{equation}\label{eq:win}
+\sum_{n\equiv i} s(\{n-1,n,n+1\})=S(W_i)=2,\qquad \sum_{n\equiv i} d_n=S(\{i\})=1.
+\end{equation}
+If a colour set $Q$ satisfies $S(Q)=\sum_{q\in Q}S(q)$, then every set $F$ of lifted positions above $Q$ satisfies $s(F)=\sum_{n\in F}d_n$. This applies to the adjacent pairs $\{i,i+1\}$ and to the triples $\{t,t+2,t+3\}$, which is all that is used below.
+
+\subsection{The interval plateau}
+For an interval write $h(i,j)=s(\{i,\dots,j\})$. Define $T_0=0$ and $T_k=\sum_{i\in\mathbb Z}h(i,i+k-1)$ for $k\ge1$. Consecutive pairs are additive and $\sum d_n=7$. Summing \eqref{eq:win} over the residues gives $T_2=14=T_3$ (for general $n$, $T_2=2n=T_3$). Submodularity gives $2T_k\ge T_{k-1}+T_{k+1}$, so the increments $T_{k+1}-T_k$ are nonincreasing. They are also eventually $0$: once the length exceeds the occupied span, every nonzero interval is a prefix or a suffix. So all increments from $k=2$ onward vanish. Every submodularity slack is then $0$, and for $j-i\ge3$,
+\begin{equation}\label{eq:plat}
+h(i,j)-h(i+1,j)=h(i,j-1)-h(i+1,j-1).
+\end{equation}
+
+\subsection{The left endpoint}
+\begin{lemma}[Zero-entropy positions]\label{lem:zero}
+If $s(Z)=0$ then $s(F\triangle Z)=s(F)$ for every set $F$ of positions.
+\end{lemma}
+\begin{proof}
+Take optimal sides $U_F$ and $U_Z$. Their symmetric difference is admissible for $F\triangle Z$, and every edge it cuts is cut by exactly one of $U_F,U_Z$, so $s(F\triangle Z)\le s(F)+s(Z)=s(F)$. Applying this to $F\triangle Z$ in place of $F$ gives $s(F)\le s(F\triangle Z)$, since $F=(F\triangle Z)\triangle Z$.
+\end{proof}
+Positions of zero singleton entropy form a set $Z$ with $s(Z)\le\sum_{n\in Z}d_n=0$, so by Lemma~\ref{lem:zero} they may be added to or removed from any set without changing its entropy. Shift coordinates so that position $0$ is the leftmost position with positive singleton entropy; such a position exists because $\sum_n d_n=7>0$. Let $P,Q,R,U$ be positions $0,1,2,3$, with entropies $p,q,r,u$, let $V$ be everything to their right, and let $L$ be at or beyond the rightmost occupied position. Telescoping \eqref{eq:plat} for $i=0,1$ gives $h(0,L)-h(2,L)=h(0,3)-h(2,3)$, which by purity reads
+\[ s(RU)=s(PQ)+s(V). \]
+The residues of $P,R,U$ are $t,t+2,t+3$, a non-window triple, so $s(PRU)=p+r+u$. Then
+\[ p+s(RU)=s(PRU)=s(QV)\le q+s(V)=q+s(RU)-s(PQ)=s(RU)-p, \]
+so $p\le0$, a contradiction. \qed
+
+\begin{remark}\label{rem:seven}
+The argument uses finiteness (a leftmost position and a constant tail) and acyclicity (the lift). On the seven-cycle itself the displacements wind once around the circle, and no lift exists. Centres belonging to $J(v)$ have pairwise cyclic distance at most $2$. To see why these centres fit in an arc of length $2$, translate one of them to $0$ and represent the others in $[-2,2]$. If the least and greatest representatives differ by $3$ or $4$, their cyclic distance is at least $3$ for $n\ge7$, a contradiction. At six labels the centres $\{0,2,4\}$ give three pairwise intersecting windows without a common arc of length $2$. Indeed, the equal-weight six-label ring (unit $6$-cycle with unit pendants) \emph{is} realized by a tree with repeated labels. Take a centre joined by unit edges to three arms $p_0,p_2,p_4$, where arm $p_e$ carries a unit pendant of label $e$ and half-weight pendants of labels $e\pm1$. This proves Proposition~\ref{prop:six}. It is verified in Lean (\S\ref{sec:lean}): with all weights doubled to integers, the tree's minimum cut is exactly twice the ring's for all $64$ label sets. The centre lies in the three pairwise-intersecting windows centred at $0,2,4$, which is exactly the configuration excluded for seven labels.
+\end{remark}
+
+\section{Formal verification in Lean}\label{sec:lean}
+The formal model in Lean~4 with Mathlib~\cite{mathlib} uses finite simple graphs, nonnegative real edge weights and partial colourings. A label can occur any number of times. Uncoloured vertices are free in the minimization that defines a cut.
+
+For orbit \#111 the proof identifies the formula of \S3.1 with all 63 coordinates of row~111 of the six-party catalogue~\cite{RotaData}. Complementation determines the coordinates involving the purifier. The proof excludes every positive multiple of this representative, even on a forest. A permutation of the seven labels, including an exchange with the purifier, transports any proposed realization back to one of the representative by renaming its terminals.
+
+For orbit \#207 the proof identifies the four families of cut values in Theorem~\ref{thm:ring} in row~207, in the order $A,B,D,F,O,E,C$. It applies the obstruction for every $n\ge7$, proves that the unit ring with pendants has the required profile and establishes the six-label realization of Proposition~\ref{prop:six}.
+
+\section*{Use of AI tools}
+The results were obtained with the author's own custom harness built on various AI models. Working under the author's direction, the harness found the proofs, wrote the computer checks and the Lean formalization, and drafted the manuscript. The author checked the arguments and the correspondence between the Lean statements and the published problems, and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{HHR} T.~He, V.~E.~Hubeny and M.~Rota, \emph{Algorithmic construction of SSA-compatible extreme rays of the subadditivity cone and the $N=6$ solution}, JHEP \textbf{06} (2025) 055, arXiv:2412.15364 (v3, 20 Jul 2025). See the abstract, \S5.3, footnote~49 (v1) / 51 (v3), \S6, and Tables~4 and~8.
+\bibitem{HR} V.~E.~Hubeny and M.~Rota, \emph{Necessary and sufficient conditions for entropy vector realizability by holographic simple tree graph models}, arXiv:2512.24490.
+\bibitem{HHR22} S.~Hern\'andez-Cuenca, V.~E.~Hubeny and M.~Rota, \emph{The holographic entropy cone from marginal independence}, JHEP \textbf{09} (2022) 190, arXiv:2204.00075. See \S6, conjecture (C3) and Fig.~12.
+\bibitem{HR25} V.~E.~Hubeny and M.~Rota, \emph{On the construction of graph models realizing given entropy vectors}, arXiv:2512.18702.
+\bibitem{HLO} T.~He, J.~Lee and H.~Ooguri, \emph{Exploring the holographic entropy cone via reinforcement learning}, arXiv:2601.19979.
+\bibitem{HRhyp} V.~E.~Hubeny and M.~Rota, \emph{Correlation hypergraph: a new representation of a quantum marginal independence pattern}, arXiv:2412.18018.
+\bibitem{JC} X.-X.~Ju and B.~Czech, \emph{Not all holographic entropy inequalities are free of area law ultraviolet divergences}, arXiv:2611.21726 (2026), Section~V, Fig.~1 and Appendices~A--B.
+\bibitem{Lin} D.~Lin, \emph{Minimum-cut bridges and unavoidable cycles in holographic graph entropies}, version 1.0.0, 22 November 2026, \href{https://doi.org/10.5281/zenodo.24435200}{doi:10.5281/zenodo.24435200}. See Theorem~6.1 and Appendix~A.
+\bibitem{HEC5} S.~Hern\'andez-Cuenca, \emph{The holographic entropy cone for five regions}, arXiv:1903.09148.
+\bibitem{HEC5data} S.~Hern\'andez-Cuenca, Holographic-Entropy-Cone data, \texttt{data/n=5}, GitHub commit \texttt{7d406639}.
+\bibitem{RotaData} M.~Rota, SSA-compatible extreme rays of the subadditivity cone, \texttt{n=6/rays.txt}, GitHub commit \texttt{e973df6e}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020), 367--381, \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{HECATE} HECATE project notes and data, GitHub \texttt{c0mpli/hecate}, commit \texttt{8dc74cd2}.
+\end{thebibliography}
+
+\end{document}

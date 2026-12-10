@@ -1,0 +1,20 @@
+C1: subgroups=1, projectors=1, incidences=1, Gram rank mod 1009=1, exact traces=1
+C4: subgroups=3, projectors=12, incidences=8, Gram rank mod 1009=8, exact traces=192
+C6: subgroups=4, projectors=24, incidences=15, Gram rank mod 1009=15, exact traces=864
+C2xC2: subgroups=5, projectors=20, incidences=10, Gram rank mod 1009=10, exact traces=320
+C4xC2: subgroups=8, projectors=64, incidences=28, Gram rank mod 1009=28, exact traces=4096
+C3xC3: subgroups=6, projectors=54, incidences=33, Gram rank mod 1009=33, exact traces=4374
+C12: subgroups=6, projectors=72, incidences=40, Gram rank mod 1009=40, exact traces=10368
+C4xC4: subgroups=15, projectors=240, incidences=88, Gram rank mod 1009=88, exact traces=61440
+PASS exact cyclotomic trace formula, full rectangle cover, real-rank certificates
+C4xC4: cyclic rectangles=10, real basis=88, real Fourier coefficients=14080, matrix-unit adjoint checks=65536
+PASS exact global first-piece synthesis and twisted adjoint
+|U|=1 |V|=1 blocks=16 rank=1 checked=65536
+|U|=1 |V|=16 blocks=1 rank=16 checked=65536
+|U|=2 |V|=8 blocks=4 rank=4 checked=65536
+|U|=4 |V|=8 blocks=8 rank=2 checked=65536
+|U|=4 |V|=4 blocks=16 rank=1 checked=65536
+PASS exact Gaussian-integer pinching on every matrix unit
+'coefficient_fixed' depends on axioms: [Quot.sound]
+'first_piece_symmetric' does not depend on any axioms
+'incidence_C4' does not depend on any axioms

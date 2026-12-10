@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{i}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={Two Moore graphs with different numbers of independent sets}}
+\begin{document}
+\title{Two Moore graphs with different numbers of independent sets}
+\author{Jad Nasser}
+\date{10 December 2026}
+\maketitle
+\begin{abstract}
+We disprove the even-girth assertion of Perarnau and Perkins by comparing two degree-ten Moore graphs of girth six. A symmetry of order thirteen reduces their independent-set counts modulo thirteen to a calculation on two small quotient graphs. The two residues are distinct.
+\end{abstract}
+
+Write \(\ind(G)\) for the number of independent vertex sets of a graph, including the
+empty set. This is the hard-core partition function at activity one.
+In 2016 Perarnau and Perkins conjectured that for even \(g\), every
+\((d,g)\)-Moore graph maximizes \(\log\ind(G)/|V(G)|\) among \(d\)-regular
+graphs of girth at least \(g-1\) [1, Conjecture 1 and \S6.1]. Cambie and
+Jooken subsequently singled out this conjecture as plausible [2, \S5].
+
+\begin{theorem}
+Let \(D\) and \(H\) be the incidence graphs of the Desarguesian plane
+\(\mathrm{PG}(2,9)\) and the Hughes plane of order nine. Both are
+\((10,6)\)-Moore graphs on 182 vertices, and
+\[
+      \ind(D)\equiv8\pmod {13},\qquad \ind(H)\equiv6\pmod {13}.
+\]
+Consequently the even-girth assertion of Conjecture 1 is false.
+\end{theorem}
+
+\textbf{Why two residues suffice.}
+If the conjecture held, take \(D\) as the proposed maximizer and \(H\) as
+competitor, then exchange them. Equal vertex counts would force
+\(\ind(D)=\ind(H)\). Unequal residues preclude equality. This argument leaves
+open which graph has the larger total and whether some Moore graph is a maximizer.
+
+\textbf{Count modulo a prime.}
+An automorphism of order 13 acts on the independent sets in orbits of size
+1 or 13. Hence \(\ind(G)\) is congruent to the number of fixed independent sets.
+In each example the symmetry preserves the two parts and has seven orbits
+of size 13 on each side. A fixed set is a union of whole orbits. Form the
+bipartite quotient by joining orbits whenever they contain an incident
+point and line. Its independent sets correspond bijectively to the fixed
+independent sets of \(G\).
+
+For \(D\) the quotient is \(K_{7,7}\). Each independent set lies entirely on
+one side, giving \(2^7+2^7-1=255\equiv8\pmod{13}\). For \(H\) the quotient
+is \(K_{7,7}\) with the edges of two vertex-disjoint 6-cycles deleted.
+There are still 255 one-side choices (including the empty set). A mixed
+independent set selects a complete bipartite subgraph of the deleted edges
+with both parts nonempty. Each 6-cycle contributes six edges and six
+two-edge stars. These exhaust the possibilities because the cycle has
+maximum degree two and contains no 4-cycle. The fixed-set count is
+\(255+2(6+6)=279\equiv6\pmod{13}\).
+
+\textbf{A partition-function identity.}
+The symmetry preserves set size. The twelve extra quotient edges lift to
+fixed sets of size 26, and the twelve stars lift to fixed sets of size 39.
+Writing \(Z_G(z)=\sum_{I\ {\rm independent}}z^{|I|}\) therefore gives
+\[
+Z_H(z)-Z_D(z)\equiv 12z^{26}+12z^{39}\pmod{13}
+\]
+coefficient by coefficient. At \(z=1\) this recovers the discrepancy above.
+
+\textbf{Moore parameters.}
+Each order-nine plane has 91 points, 91 lines and ten incidences per vertex.
+Two points determine one line, so the bipartite graph has no 4-cycle.
+Three noncollinear points give a 6-cycle. The order equals the
+degree-ten Moore bound for girth six, \(2(1+9+9^2)=182\).
+The next page defines both graphs explicitly.
+
+\section*{Finite certificate}
+\textbf{The classical plane.}
+Use a copy of \(\Z/91\) for the points and another for the lines. A point
+\(x\) is incident with the lines \(x+D_0\), where
+\[
+D_0=\{0,1,7,16,27,56,60,68,70,73\}.
+\]
+The 90 ordered differences \(a-b\), \(a\ne b\) in \(D_0\), run through the
+nonzero residues exactly once. Translation by 7 has order 13. Its orbits
+are the residue classes modulo 7, and \(D_0\) meets all seven. Thus the
+quotient is complete bipartite.
+
+\textbf{The Hughes plane.}
+On each side take seven copies of \(\Z/13\), numbered 0 through 6. A
+point \((i,x)\) is incident with a line \((j,y)\) exactly when
+\(y-x\) occurs in cell \((i,j)\) of this table. Each character represents
+one residue; \(a,b,c\) denote \(10,11,12\), and a dash is the empty set.
+\[
+\begin{array}{c|rrrrrrr}
+ &0&1&2&3&4&5&6\\ \hline
+0&034&02&05&06&0&-&-\\
+1&06&-&-&145&7&0b&05\\
+2&0&8&4&7&235b&c&a\\
+3&08&-&367&-&c&4a&13\\
+4&02&367&-&-&8&38&4b\\
+5&-&27&18&ac&b&01a&-\\
+6&-&06&8a&27&c&-&09c
+\end{array}
+\]
+Simultaneously adding 1 in every copy is an order-13 automorphism. The
+empty cells are exactly the missing quotient edges. They form a 6-cycle
+on rows and columns \(\{0,5,6\}\), and a second on rows \(\{1,3,4\}\)
+and columns \(\{1,2,3\}\).
+
+\textbf{Reproducibility.}
+The file \texttt{verify\_moore.py} reconstructs both graphs from these
+data. It checks all point-pair and line-pair incidences, regularity, the
+two automorphisms and their vertex orbits. It enumerates the independent
+sets of each quotient and also tests every candidate fixed set back in
+the full graph. Run it with Python 3.8 or later. With the optional
+\texttt{--catalogue} argument it also verifies a relabelling against
+Moorhouse's four public incidence and generator files [3]. The two
+explicit graphs suffice for the contradiction independently of their names.
+
+\paragraph{Formal verification.} The Lean theorem \nolinkurl{Moore.perarnau_perkins_counterexample} verifies the two explicit incidence structures, the girth and Moore conditions, and the strict inequality between their normalized logarithmic counts. The argument depends only on the incidence tables.
+
+\section*{Use of AI tools}
+Jad Nasser directed this research using his custom harness built on multiple AI models. The models contributed to proof discovery, the computational checks, the Lean formalization and drafting the manuscript. Jad Nasser is the author and takes responsibility for its contents.
+
+\section*{References}
+\small
+[1] G. Perarnau and W. Perkins, \emph{Counting independent sets in cubic
+graphs of given girth}. Posted 4 November 2016; J. Combin. Theory Ser. B
+133 (2018), 211--242. \href{https://arxiv.org/abs/1611.01474}{Preprint}
+and \href{https://doi.org/10.1016/j.jctb.2018.04.009}{journal article}.
+
+[2] S. Cambie and J. Jooken, \emph{Counterexamples to conjectures on the
+occupancy fraction of graphs}, \S5.
+\href{https://arxiv.org/html/2311.05542}{Preprint}
+and \href{https://doi.org/10.1090/mcom/4121}{journal article}.
+
+[3] G. Eric Moorhouse, \emph{Projective Planes of Small Order}.
+\href{https://ericmoorhouse.org/pub/planes/}{Catalogue}, classical
+\href{https://ericmoorhouse.org/pub/planes/pg29.txt}{incidences} and
+\href{https://ericmoorhouse.org/pub/planes/pg29gens.txt}{generators},
+Hughes \href{https://ericmoorhouse.org/pub/planes/hughes9.txt}{incidences}
+and \href{https://ericmoorhouse.org/pub/planes/hughes9gens.txt}{generators}.
+\end{document}

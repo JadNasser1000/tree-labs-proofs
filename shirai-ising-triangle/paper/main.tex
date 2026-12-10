@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={Bond monotonicity of finite-time magnetization for heat-bath dynamics on the Ising triangle}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Bond monotonicity of finite-time magnetization\\ for heat-bath dynamics on the Ising triangle}
+\author{Jad Nasser}
+\date{{\normalsize Proof and formal verification completed 27 November 2026.\\ Manuscript revised 10 December 2026.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Shirai (2010) proved a transient monotonicity property for a path on three vertices and left open, in Remark~2 of \emph{A remark on monotonicity for the Glauber dynamics on finite graphs}, whether it also holds on the triangle. Consider the zero-field ferromagnetic Ising model on the triangle, started from the all-plus configuration. At each discrete step one uniformly chosen site is resampled from its conditional Gibbs distribution. We show that increasing any one coupling, with the other two fixed, does not decrease the expected spin, equivalently the probability of $+1$, at any site after any number of steps. As in Shirai's proof for the path, the eight-state chain reduces to a three-dimensional linear recursion and a binomial mixture. The new part is a Cayley--Hamilton recurrence and a two-sided lag window, closed by five polynomial sign certificates whose cleared coefficients are all nonnegative. The full statement, for the explicit eight-state chain, has been formalized in Lean~4 with Mathlib as \texttt{Shirai.ising\_triangle\_magnetization}.
+\end{abstract}
+
+\section{Setting and result}
+
+Label the vertices of the triangle $C_3$ by $0,1,2$ and let $J=(J_{01},J_{02},J_{12})\in[0,\infty)^3$. Configurations are $\sigma\in\{-1,+1\}^3$ with zero-field Gibbs weight proportional to $\exp\bigl(\sum_{x<y}J_{xy}\sigma_x\sigma_y\bigr)$; the inverse temperature is absorbed into $J$. One step of the \emph{random-site heat bath} chooses $i\in\{0,1,2\}$ with probability $1/3$. It then replaces $\sigma_i$ by $+1$ with probability $e^{h_i}/(e^{h_i}+e^{-h_i})$ and by $-1$ otherwise, where $h_i=\sum_{j\neq i}J_{ij}\sigma_j$. Write $\E_J^{+}$ for expectation of the chain started at the all-plus configuration, and $\sigma_i(t)$ for the spin at site $i$ after $t\in\mathbb{N}$ steps.
+
+\begin{theorem}\label{thm:main}
+Let $J,K\in[0,\infty)^3$ agree on two edges, with $J_e\le K_e$ on the remaining edge $e$. Then for every site $i$ and every $t\in\mathbb{N}$,
+\[
+\E_J^{+}[\sigma_i(t)]\;\le\;\E_K^{+}[\sigma_i(t)],
+\]
+equivalently,
+\[
+\Pr\nolimits_J^{+}(\sigma_i(t)=+1)\le\Pr\nolimits_K^{+}(\sigma_i(t)=+1).
+\]
+\end{theorem}
+
+The inequality is weak: at $t=0$ every spin equals $+1$, and the one-step mean at a site does not depend on the opposite bond. Zero couplings, ties and arbitrarily large finite increases are included. The equivalence of the two forms is $\Pr(\sigma_i=+1)=(1+\E\sigma_i)/2$.
+
+Shirai~\cite{Shirai} studied exactly this quantity, $\E^{+}[\sigma_x(t)]$, for the random-site heat bath on finite graphs. His starting point is a conjecture of Peres that the spectral gap of the dynamics is monotone in the couplings (see~\cite{Shirai,Nacu}); monotonicity of $\E^{+}[\sigma_x(t)]$ in every coupling would imply it, as Shirai records with credit to Peres, and Shirai shows that this stronger property fails in general. He proved monotonicity in every coupling for the path $P_2$ on three vertices (Proposition~1), and showed that it fails on every graph containing a path on four vertices (his Theorem). His Remark~2 reads: ``We do not know whether the same claim holds for the case of $C_3$ instead of $P_2$.'' The triangle contains no path on four vertices, so his counterexample does not apply to it. Theorem~\ref{thm:main} answers that question affirmatively for the dynamics described above, and contains his Proposition~1 as the case of one vanishing coupling. The connected finite simple graphs outside the scope of these results are the stars with three or more leaves. Whether the triangle case was already known is discussed under Limitations. Nacu~\cite{Nacu} proved monotonicity of the relaxation time for Glauber dynamics on cycles, which is Peres's conjecture in that case. A statement about one eigenvalue does not determine each component of every power of the transition operator, so it does not imply Theorem~\ref{thm:main}.
+
+\section{Proof}
+
+Throughout, $a=e^{2J_{01}}$, $b=e^{2J_{02}}$, $c=e^{2J_{12}}$, all at least $1$. Since $J\mapsto e^{2J}$ is increasing, it suffices to prove monotonicity in $a,b,c\in[1,\infty)$. Steps~1 and~2 are the reduction used by Shirai (\cite{Shirai}, \S2, Eqs.~(2.1)--(2.5), and the end of the proof of his Proposition~1), which he attributes to Nacu~\cite{Nacu}; we include them to keep the proof self-contained. Steps~3 onward are new as far as we know.
+
+\paragraph{Step 1: compression to three coordinates.}
+Fix a site $i$ with neighbours $j,k$, and write $x=e^{2J_{ij}}$, $y=e^{2J_{ik}}$. The conditional odds of resampling $+1$ at $i$ are $\rho=x^{\sigma_j}y^{\sigma_k}$, so the resampled mean is $(\rho-1)/(\rho+1)$. Evaluating on the four neighbour configurations shows that this mean equals $Q_{ij}\sigma_j+Q_{ik}\sigma_k$, with
+\[
+Q_{ii}=0,\qquad Q_{ij}=\frac{y(x^2-1)}{(x+y)(1+xy)},
+\]
+and $Q_{ik}$ obtained by exchanging $x$ and $y$. The other two choices of site leave $\sigma_i$ unchanged. Taking total expectation, $m_i(t)=\E^{+}[\sigma_i(t)]$ satisfies
+\[
+m(0)=\one,\qquad m(t+1)=\tfrac13(2I+Q)\,m(t).
+\]
+Only conditional means are averaged here, so no independence between coordinates is used.
+
+\paragraph{Step 2: binomial mixture.}
+The binomial theorem gives
+\[ \bigl(\tfrac13(2I+Q)\bigr)^t=\sum_{n=0}^t\binom tn 2^{t-n}3^{-t}Q^n. \]
+These weights are nonnegative and do not depend on the couplings. It therefore suffices to show that each component of $v_n:=Q^n\one$ is nondecreasing in each of $a,b,c$.
+
+\paragraph{Step 3: a scalar recurrence.}
+The characteristic polynomial of $Q$ is $z^3-Az-B$ with
+\[
+A=Q_{01}Q_{10}+Q_{02}Q_{20}+Q_{12}Q_{21},\qquad B=Q_{01}Q_{12}Q_{20}+Q_{02}Q_{21}Q_{10}.
+\]
+Both are nonnegative because every $Q_{ij}\ge0$. By Cayley--Hamilton, $Q^3=AQ+BI$, so each component satisfies $v_{n+3}=Av_{n+1}+Bv_n$. This holds for all real parameters, including repeated eigenvalues and reducible $Q$.
+
+\paragraph{Step 4: the lag window.}
+The row sum at the vertex with incident parameters $x,y$ is $(xy-1)/(xy+1)\in[0,1)$. Every two edges of the triangle meet. Hence the minimum row sum is $s=(p-1)/(p+1)$, where $p=\min(ab,ac,bc)$. Multiplying $s\one\le Q\one\le\one$ by the nonnegative matrix $Q^n$ gives, componentwise,
+\[
+0\le v_n,\qquad s\,v_n\le v_{n+1}\le v_n .
+\]
+No component is divided by.
+
+\paragraph{Step 5: induction on the derivative.}
+By the rotational symmetry in Step~7 it suffices to vary $a$, with $b,c$ fixed; a prime denotes $\partial/\partial a$. Differentiating the recurrence gives
+\[
+v_{n+3}'=A\,v_{n+1}'+B\,v_n'+\bigl(A'v_{n+1}+B'v_n\bigr).
+\]
+For fixed $v_n\ge0$, the forcing term is affine in $v_{n+1}\in[s v_n,v_n]$. At the two endpoints it equals $(A'+B')v_n$ and $(sA'+B')v_n$. It is therefore nonnegative whenever
+\begin{equation}\label{eq:lags}
+A'+B'\ge0\qquad\text{and}\qquad sA'+B'\ge0 .
+\end{equation}
+The two summands cannot be treated as separately nonnegative: the cleared $A'$ is negative at $(a,b,c)=(2,3,16)$ and the cleared $B'$ is negative at $(8,2,2)$. Given \eqref{eq:lags} and $v_0'=0$, $v_1'\ge0$, $v_2'\ge0$ componentwise, strong induction gives $v_n'\ge0$ for all $n$. All denominators are positive on a neighbourhood of every point with $a,b,c\ge1$, so the derivatives exist. The mean value theorem now gives monotonicity on every finite subinterval of $[1,\infty)$.
+
+\paragraph{Step 6: the base cases and five sign certificates.}
+We have $v_0=\one$, so $v_0'=0$. Each component of $v_1$ is $(P-1)/(P+1)$, where $P$ is the product of the two incident parameters, and $\frac{d}{dP}\frac{P-1}{P+1}=\frac{2}{(P+1)^2}>0$. Hence $v_1'\ge0$, with equality at site $2$, which is opposite edge $01$. At site $2$ the two coefficients do not depend on $a$, and a direct computation gives
+\[
+\begin{aligned}
+&\bigl((b+c)(bc+1)(ab+1)(ac+1)\bigr)^2 (v_2')_2\\
+&\quad=2bc\,(b+c)(bc+1)
+  \bigl((b^2-1)(ac+1)^2+(c^2-1)(ab+1)^2\bigr)\ge0 .
+\end{aligned}
+\]
+The remaining inequalities are \eqref{eq:lags} and $(v_2')_0,(v_2')_1\ge0$. Let $D(a,u)=(a+u)(au+1)$ and $S=D(a,b)^2D(a,c)^2D(b,c)$. By the quotient rule, $SA'$ and $SB'$ are explicit polynomials $\mathrm{top}_A$ and $\mathrm{top}_B$ in $a,b,c$. Then:
+\begin{itemize}
+\item $A'+B'\ge0$ is equivalent to $\mathrm{top}_A+\mathrm{top}_B\ge0$.
+\item For each $p\in\{ab,ac,bc\}$, $(p-1)\,\mathrm{top}_A+(p+1)\,\mathrm{top}_B\ge0$. Taking $p=\min(ab,ac,bc)$ gives $sA'+B'\ge0$ after division by $(p+1)S>0$, including all ties.
+\item For the endpoint of edge $01$ with incident parameters $a,u$ and third parameter $v$, the factor $D(a,u)^2(av+1)^2(uv+1)$ clears $(v_2')$ to a polynomial $\mathrm{end}(a,u,v)$. The two endpoints use $(u,v)=(b,c)$ and $(c,b)$.
+\end{itemize}
+Each of the five polynomials is nonnegative on $[1,\infty)^3$. After the substitution $a=1+X$, $b=1+Y$, $c=1+Z$, every coefficient of the expanded polynomial in $X,Y,Z\ge0$ is nonnegative. The coefficients can be obtained directly from the displayed formulas. For a cleared polynomial \(P=\sum p_{ijk}a^i b^j c^k\), the coefficient of \(X^lY^mZ^n\) after translation is
+\[
+ \sum_{i\ge l,\ j\ge m,\ k\ge n}p_{ijk}\binom{i}{l}\binom{j}{m}\binom{k}{n}.
+\]
+For the sum of the two lag numerators there are 203 nonzero coefficients, with minimum 4. For the three weighted sums in the order \(p=ab,ac,bc\), the counts are 277, 277 and 282, each with minimum 4. For the endpoint numerator there are 84, with minimum 2, in either labeling.
+
+\paragraph{Step 7: other edges and Gibbs variables.}
+Rotating the labels $0,1,2\mapsto1,2,0$ maps the bond triple $(a,b,c)$ to $(c,a,b)$ and commutes with the dynamics. Hence monotonicity in $a$ transfers to $b$ and $c$, with the observed site rotated accordingly. Finally, the normalized proposal probabilities written in $e^{2J}$ variables equal the zero-field Gibbs conditional probabilities, and $J\mapsto e^{2J}$ is increasing. This proves Theorem~\ref{thm:main}. \qed
+
+\section{Formal verification}
+The Lean~4 formalization with Mathlib~\cite{Lean,Mathlib} defines the law on all eight spin configurations, starts it at the all-plus point mass and updates a uniformly chosen site by its conditional Gibbs distribution. Its conclusion compares the expectations under the two laws at an arbitrary site and an arbitrary time, for every choice of the strengthened edge. The fixed-edge hypotheses and $0\le J_e\le K_e$ include zero couplings and ties. The comparison of the powers of $Q$ is an intermediate step in the proof of this statement.
+
+\section{Limitations}
+\begin{itemize}
+\item The result concerns only the triangle, with zero field, the all-plus start and the random-site discrete-time heat bath. Continuous-time, systematic-scan and other initial conditions are not treated. On any graph containing a path on four vertices the property fails~\cite{Shirai}. An exact three-step computation on the path $0\!-\!1\!-\!2\!-\!3$ confirms a strict decrease at site~$1$.
+\item Monotonicity is weak, not strict.
+\item \textbf{Priority.} A search through 6 December 2026 identified Ko, Park and Yoo~\cite{KPY} as a relevant citing paper. Its abstract describes moments of the generator in a vacuum state. It does not identify those moments with the individual site expectations from the all-plus configuration used here. We could obtain only the abstract and related workshop descriptions. Whether the full article implies Theorem~\ref{thm:main} remains unresolved.
+\end{itemize}
+
+\section*{Use of AI tools}
+The results were obtained with the author's own custom harness built on various AI models. Working under the author's direction, the harness found the proofs, wrote the computer checks and the Lean formalization, and drafted the manuscript. The author checked the arguments and the correspondence between the Lean statements and the published problems, and takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Shirai}
+T.~Shirai, A remark on monotonicity for the Glauber dynamics on finite graphs,
+\emph{Proc.\ Japan Acad.\ Ser.~A Math.\ Sci.} \textbf{86} (2010), no.~2, 33--37.
+\href{https://doi.org/10.3792/pjaa.86.33}{doi:10.3792/pjaa.86.33}.
+
+\bibitem{Nacu}
+S.~Nacu, Glauber dynamics on the cycle is monotone,
+\emph{Probab.\ Theory Related Fields} \textbf{127} (2003), 177--185,
+\href{https://arxiv.org/abs/math/0305056}{arXiv:math/0305056}.
+
+\bibitem{KPY}
+C.~K.~Ko, S.~D.~Park and H.~J.~Yoo, Glauber dynamics on the cycles: spectral distribution of the generator,
+\emph{Infin.\ Dimens.\ Anal.\ Quantum Probab.\ Relat.\ Top.} \textbf{18} (2015), no.~1, 1550002.
+\href{https://doi.org/10.1142/S0219025715500022}{doi:10.1142/S0219025715500022}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich, The Lean~4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library,
+in \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 2020.
+\end{thebibliography}
+\end{document}
