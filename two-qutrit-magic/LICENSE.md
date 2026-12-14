@@ -1,0 +1,1 @@
+Copyright © 2026 Jad Nasser. The manuscript in paper/ is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code, data and supporting materials are distributed under the [MIT license](LICENSE).

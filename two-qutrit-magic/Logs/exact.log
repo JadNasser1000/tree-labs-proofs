@@ -1,0 +1,13 @@
+orbits 10328 7988904
+objective 495
+Checked 378 exact squares on 8487 monomials
+Fourier row 0
+Fourier row 2000
+Fourier row 4000
+Fourier row 6000
+Fourier row 8000
+Fourier row 10000
+Positive weights. Common denominator bits 36312
+First transpose multiplication complete
+PASS. All 10328 projected residuals vanish exactly.
+exact exit=0 wall=205.429s user=194.493s sys=4.336s peak_child_rss_kib=1338172

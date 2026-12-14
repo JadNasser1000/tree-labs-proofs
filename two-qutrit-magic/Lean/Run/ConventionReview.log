@@ -1,0 +1,12 @@
+'ConventionReview.same_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.eq20_min' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'ConventionReview.eq19_max' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+ConventionReview.eq19_max : IsGreatest {m | ∃ z, energy z = 1 ∧ -Real.log (eq20 z) = m} (Real.log (81 / 17))

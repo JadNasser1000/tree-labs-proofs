@@ -1,0 +1,13 @@
+2026-12-14 08:19:16.729986+00:00 . ['bash', 'coeff.sh']
+3.18 43758 10328
+strictly positive hexadecimal numbers 379 q bits 36312
+row count and size 378 8487 max l1 32162143746704868 max squared bit count 110
+phase multiplier 1 81 x squared expectation Counter({9: 72, 0: 8, 81: 1}) 378 exact zeros
+phase multiplier 2 81 x squared expectation Counter({9: 72, 0: 8, 81: 1}) 378 exact zeros
+ordered lookup size 72029169 symmetric True
+Checked through row 1
+Checked through row 101
+Checked through row 201
+Checked through row 301
+PASS all 378 x 10328 square coefficients by full ordered multiplication
+coeff exit=0 wall=63.620s user=60.538s sys=1.199s peak_child_rss_kib=1891884

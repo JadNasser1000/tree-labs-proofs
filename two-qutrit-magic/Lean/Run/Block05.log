@@ -1,0 +1,5 @@
+'Q6.block5' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+real	4m15.217s
+user	4m12.660s
+sys	0m1.912s

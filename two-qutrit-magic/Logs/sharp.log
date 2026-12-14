@@ -1,0 +1,4 @@
+2026-12-14 08:17:52.861750+00:00 Physics-R4 ['python3', 'Reviews/checksharp.py']
+Counter({9: 72, 0: 8, 81: 1})
+At the sharp state all 378 squares vanish.
+sharp exit=0 wall=1.252s user=1.235s sys=0.027s peak_child_rss_kib=10700

@@ -1,0 +1,9 @@
+2026-12-14 08:20:00.145340+00:00 . ['python3', '-u', 'relation.py']
+A entrywise equality between three-count and two-integer implementations 106667584 entries
+A raw little endian signed 64-bit SHA256 0bc2de04f91b340d4f7d1b94b6bd302a828c36e45c55dc15859c88079a97075e
+explicit 360-state ensemble PASS Ay=Dy for all 10328 rows H.y=I.y=1 normalized
+mod 65537 transpose PASS, orientation reversed nonzero residual entries 10328
+single residual unit mutation caught, differences 10328
+mod 1000003 transpose PASS, orientation reversed nonzero residual entries 10328
+single residual unit mutation caught, differences 10328
+relation exit=0 wall=11.519s user=11.295s sys=0.219s peak_child_rss_kib=1792060

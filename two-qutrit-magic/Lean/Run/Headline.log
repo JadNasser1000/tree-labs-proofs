@@ -1,0 +1,19 @@
+'R3.Magic.example_beats_all_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R3.Magic.sharp_gain_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+R3.Magic.example_beats_all_products :
+  ∃ z,
+    R3.Magic.energy z = 1 ∧
+      (∀ (v w : R3.Magic.Single), R3.Magic.weight1 v = 1 → R3.Magic.weight1 w = 1 → z ≠ R3.Magic.tensor3 v w) ∧
+        (∀ m ∈ R3.Magic.separableValues, m < R3.Magic.magic2 z) ∧
+          ∃ b,
+            IsGreatest R3.Magic.separableValues b ∧
+              0 < b ∧ 1261 / 100 < 100 * (R3.Magic.magic2 z / b - 1) ∧ 100 * (R3.Magic.magic2 z / b - 1) < 1262 / 100
+R3.Magic.sharp_gain_of_check (h : R3.Magic.Certificate.R4.fullCheck = true) :
+  IsGreatest R3.Magic.allValues (Real.log (81 / 17)) ∧
+    IsGreatest R3.Magic.separableValues (Real.log 4) ∧
+      1261 / 100 < 100 * (Real.log (81 / 17) / Real.log 4 - 1) ∧
+        100 * (Real.log (81 / 17) / Real.log 4 - 1) < 1262 / 100
+
+real	0m3.646s
+user	0m3.103s
+sys	0m0.626s

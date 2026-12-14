@@ -1,6 +1,6 @@
 # Tree Labs Proofs
 
-Mathematical papers and machine-checked proofs by **Jad Nasser**. The eight numbered results appear in six papers. A seventh paper treats restricted modular-bootstrap functionals.
+Mathematical papers and machine-checked proofs by **Jad Nasser**. The nine numbered results appear in seven papers. An eighth paper treats restricted modular-bootstrap functionals.
 
 | Result | Paper | Verification |
 |---|---|---|
@@ -10,6 +10,7 @@ Mathematical papers and machine-checked proofs by **Jad Nasser**. The eight numb
 | 6 | [A Unified Elementary Proof of the Kerr–Newman–(A)dS Area–Angular Momentum–Charge Inequality and Rigidity for All Λ](kerr-newman-ads-mots/paper/main.pdf) | [Proof write-up](kerr-newman-ads-mots/PROOF.md) · [Lean and build instructions](kerr-newman-ads-mots/README.md) |
 | 7 | [Quantum correlations attaining the sharp Bob-setting cutoff](bell-quantum-settings/paper/main.pdf) | [Proof write-up](bell-quantum-settings/PROOF.md) · [Lean and build instructions](bell-quantum-settings/README.md) |
 | 8 | [Two Moore graphs with different numbers of independent sets](perarnau-perkins-moore/paper/main.pdf) | [Proof write-up](perarnau-perkins-moore/PROOF.md) · [Lean and build instructions](perarnau-perkins-moore/README.md) |
+| 9 | [The exact maximum of stabilizer Rényi-2 entropy for two qutrits](two-qutrit-magic/paper/main.pdf) | [Proof write-up](two-qutrit-magic/PROOF.md) · [Lean and build instructions](two-qutrit-magic/Lean/README.md) |
 | Companion paper | [Exact gap slopes for the spinning Virasoro modular bootstrap at large central charge](spinning-modular-bootstrap/paper/main.pdf) | [Proof write-up](spinning-modular-bootstrap/PROOF.md) · [Lean and build instructions](spinning-modular-bootstrap/README.md) |
 
 Each paper includes a statement of AI use. The paper folders contain the LaTeX source, PDF, pinned Lean projects and accompanying computational checks.

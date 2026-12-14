@@ -1,0 +1,7 @@
+'TrustBoundary.tables' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'TrustBoundary.exact_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+TrustBoundary.exact_maximum : IsGreatest {m | ∃ z, energy z = 1 ∧ -Real.log (eq20 z) = m} (Real.log (81 / 17))

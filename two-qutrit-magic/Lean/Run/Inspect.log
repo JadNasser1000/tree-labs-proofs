@@ -1,0 +1,6 @@
+Q6.valOk : Q6.verify Q6.ds Q6.tgt Q6.ws Q6.qs Q6.xs Q6.ys = true
+'Q6.valOk' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+real	0m2.006s
+user	0m0.640s
+sys	0m0.526s

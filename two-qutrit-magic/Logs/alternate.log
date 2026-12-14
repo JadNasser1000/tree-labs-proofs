@@ -1,0 +1,7 @@
+2026-12-14 08:18:40.470202+00:00 . ['python3', 'alt.py', '10']
+2.46 43758 10328
+All representatives agree 43758 10328 7988904
+H,I reflected multisets agree entrywise 3486784401 3486784401 69984000 195955200
+Computing all rows using two-integer Eisenstein coefficients
+A shape, nnz, max abs, max row 1-norm (10328, 10328) 31942703 423360000 3099678840
+alternate exit=0 wall=44.967s user=36.942s sys=1.816s peak_child_rss_kib=2288320

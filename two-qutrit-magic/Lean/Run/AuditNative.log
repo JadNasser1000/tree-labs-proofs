@@ -1,0 +1,39 @@
+theorem R3.Magic.qutrit_bound : QutritClaim :=
+Q6.join_checks Q6.allColumns Q6.valOk
+def R3.Magic.QutritClaim : Prop :=
+∀ (f : State), energy f = 1 → 17 / 81 ≤ purity f
+def R3.Magic.purity : {p : ℕ} → [NeZero p] → (Point p → ℂ) → ℝ :=
+fun {p} [NeZero p] f => (∑ w, R3.Magic.spectrum f w ^ 2) / ↑p ^ 2
+def R3.Magic.spectrum : {p : ℕ} → [NeZero p] → (Point p → ℂ) → Point p × Point p → ℝ :=
+fun {p} [NeZero p] f w => ‖amp f w.1 w.2‖ ^ 2
+def R3.Magic.magic2 : State → ℝ :=
+fun f => -Real.log (purity f)
+'Q6.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6.routeOk' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Q6.valOk' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Q6.allColumns' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'R3.Magic.qutrit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.qutrit_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.qutrit_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.exact_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.example_beats_all_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m6.765s
+user	0m6.018s
+sys	0m0.822s

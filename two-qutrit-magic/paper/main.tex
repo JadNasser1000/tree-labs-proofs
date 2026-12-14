@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jad Nasser},pdftitle={The exact maximum of stabilizer Renyi-2 entropy for two qutrits}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\title{The exact maximum of stabilizer R\'enyi-2 entropy\\ for two qutrits}
+\author{Jad Nasser}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the stabilizer purity of every pure two-qutrit state, computed
+with tensor products of qutrit Weyl operators, is at least $17/81$. A known
+cubic-phase state attains equality. This proves global optimality of the value
+$\ln(81/17)$ reported by Knipfer, Roman, Matcheva and Matchev for the
+order-two stabilizer R\'enyi entropy. The proof expresses the gap in the
+purity bound as a positive rational combination of 378 averaged squared
+moduli. To verify the identity, we reduce moments of bidegree $(10,10)$ to
+10\,328 coordinates and check an integer relation induced by partial Fourier
+transforms. We formalize the proof in Lean~4 using native evaluation for
+the finite checks. A separate verifier checks the certificate in exact
+integer arithmetic.
+\end{abstract}
+
+\section{The extremal problem}
+
+A qutrit has three basis states. Products of the two local Weyl systems
+give 81 displacement operators on a pair of qutrits. The fourth moment of their
+expectation values measures how concentrated the displacement spectrum is.
+Taking the negative logarithm of the normalized moment gives a measure of
+nonstabilizerness, or magic \cite{leone}. Finding a state with a particularly
+spread-out spectrum gives a lower bound on the maximum magic. A matching
+upper bound must account for every possible spectrum of a pure state.
+
+Let $V=\F^2$, put $\omega=\exp(2\pi i/3)$, and identify the standard basis
+of $\C^3\otimes\C^3$ with $(e_x)_{x\in V}$. For $a,b\in V$, define
+\[
+ W_{a,b}e_x=\omega^{b\cdot x}e_{x+a},\qquad
+ E(z)=\sum_{x\in V}|z_x|^2,\qquad
+ f(z)=\frac{1}{9}\sum_{a,b\in V}|z^*W_{a,b}z|^4 .
+\]
+The sum takes one representative per phase class, including the identity.
+On $E(z)=1$ we write $M_2(z)=-\ln f(z)$.
+
+\begin{theorem}\label{thm:main}
+For pure states of two qutrits,
+\[
+ \min_{E(z)=1} f(z)=\frac{17}{81},\qquad
+ \max_{E(z)=1} M_2(z)=\ln\frac{81}{17}.
+\]
+There is no restriction on the Schmidt coefficients, support or phases of $z$.
+\end{theorem}
+
+Knipfer, Roman, Matcheva and Matchev \cite{knipfer} located maxima
+numerically, evaluated the candidate states analytically, and reported this
+value. Their Eq.~(59) proposes $\ln[p^4/(2p^2-1)]$ for two qudits of prime
+local dimension $p$. Theorem~\ref{thm:main} establishes the global bound for
+$p=3$. The argument leaves the other prime dimensions and the classification
+of maximizers outside its scope.
+
+\paragraph{Prior bounds.}
+Orthogonality of the Weyl basis gives
+$\sum_{a,b}|z^*W_{a,b}z|^2=9$ for a unit vector, by expanding $zz^*$ in
+that basis. Removing the identity leaves 80 nonnegative numbers of sum 8.
+Cauchy--Schwarz gives $f\ge (1+8^2/80)/9=1/5$. Xiang \cite{xiang} improved
+this to $40613/200000$ by a seven-copy certificate. The product Weyl--Heisenberg construction
+already gives the profile attaining $17/81$ \cite{knipfer,xiang,damski}. Ma \cite{ma} studied local optimality by
+projective Hessians. Donahue \cite{donahue} verified the overlap counts of an attaining state
+in Lean. The question here is whether a different state,
+possibly far from the known examples, could lower the purity further.
+
+\paragraph{Proof strategy.}
+Section~\ref{sec:sharp} gives a short proof of attainment. To bound all
+states, we fix an arbitrary input and average over transformations preserving
+its purity. We then write $81f-17$ as a positive sum of averages of
+$|S_k|^2$ on the unit sphere. The crucial simplification is that the
+coefficient vectors only have to agree when paired with invariant moments.
+A Fourier relation on those moments makes the required equality check a
+finite integer calculation.
+
+\section{An attaining state}\label{sec:sharp}
+
+\begin{proposition}\label{prop:sharp}
+Let $\zeta=\exp(2\pi i/9)$ and $P(s,t)=s^3-3st^2$. The unit vector
+$z_{s,t}=\zeta^{P(s,t)}/3$ has purity $17/81$.
+\end{proposition}
+\begin{proof}
+Changing an integer lift of $s$ or $t$ by three changes $P$ by a multiple
+of nine. The phases are therefore well defined, and $|z_{s,t}|^2=1/9$.
+For $a=0$ the expectations are the Fourier coefficients of the uniform
+distribution, giving one identity value and eight zeros.
+
+For $a\ne0$, set $g_a(x)=\zeta^{P(x)-P(x+a)}$. We have
+\[
+ 9 z^*W_{a,b}z=\sum_x g_a(x)\omega^{b\cdot x}.
+\]
+Write $\Delta_a P(x)=P(x+a)-P(x)$. Modulo nine, up to a term independent of
+$x=(s,t)$, the mixed difference $\Delta_h\Delta_a P(x)$ equals
+\[
+ 6\big[(a_1h_1-a_2h_2)s-(a_1h_2+a_2h_1)t\big].
+\]
+Over $\F$ the map $h\mapsto(a_1h_1-a_2h_2,a_1h_2+a_2h_1)$ has determinant
+$a_1^2+a_2^2\ne0$, since the only nonzero square is one. Thus for $h\ne0$
+the product $g_a(x+h)\overline{g_a(x)}$ is a constant times a nontrivial
+character of $x$. Summing over $x$ gives zero. At $h=0$ the sum is nine.
+It follows that
+\[
+ |9z^*W_{a,b}z|^2
+ =\sum_h\omega^{b\cdot h}\sum_x g_a(x+h)\overline{g_a(x)}=9 .
+\]
+The 72 labels with $a\ne0$ each contribute $1/81$ to the fourth-power
+sum. Hence $f(z)=(1+72/81)/9=17/81$.
+\end{proof}
+
+\paragraph{Comparison with product states.}
+For one pure qutrit, the eight nonidentity squared overlaps sum to two.
+Thus the single-qutrit purity is at least $(1+2^2/8)/3=1/2$. For
+$(0,1,-1)/\sqrt{2}$, a nonzero shift leaves one term of modulus $1/2$,
+while a pure nontrivial clock gives $(\omega+\omega^2)/2=-1/2$.
+Purity factors on products, so the maximum product-state $M_2$ is $\ln 4$.
+Theorem~\ref{thm:main} gives an exact gain of $\ln(81/68)$, or about
+$12.6\%$ of the product maximum. Thus every maximizer is entangled.
+
+\pagebreak[3]
+\section{Moments of a fixed state}\label{sec:moments}
+
+Fix any $z$ with $E(z)=1$. We describe an ensemble of images $u$ of this
+particular $z$. All expectations below refer to this ensemble.
+
+\begin{lemma}\label{lem:group}
+The following operations preserve $E$ and $f$ and generate a finite
+projective group $G$ of unitary and antiunitary transformations.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item Permute coordinates by any invertible affine map of $V$.
+\item Multiply $z_x$ by $\omega^{Q(x)}$, where $Q$ has degree at most two over $\F$.
+\item Apply the partial Fourier transform
+$(Fz)_{s,t}=3^{-1/2}\sum_{j\in\F}\omega^{tj}z_{s,j}$.
+\item Take entrywise complex conjugates.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each operation normalizes the finite group
+$\{\omega^j W_{a,b}:j\in\F,\ a,b\in V\}$.
+An affine permutation with linear part $L$ sends the labels to
+$(La,L^{-\mathsf T}b)$ up to phase. For a diagonal operation the phase
+difference $Q(x+a)-Q(x)$ is affine in $x$. Fourier transformation exchanges
+the shift and clock in the second factor up to inversion and phase, by
+character orthogonality. Conjugation negates $b$ and conjugates the
+expectation. Thus the fourth-power sum and the norm are preserved.
+
+The action by conjugation on the finite group has scalar unitary kernel.
+Indeed, commuting with all clocks forces a matrix to be diagonal, and
+commuting with all shifts forces a constant diagonal. Thus the unitary
+subgroup modulo scalars is finite. The antiunitaries contribute at most one
+additional coset.
+\end{proof}
+
+Choose a uniform $g\in G$ and put $u=gz$, using any lift. A monomial
+$u^m\bar u^n$, with $u^m=\prod_x u_x^{m_x}$, is independent of the lift
+when $|m|=|n|$, where $|m|=\sum_x m_x$. For $m\in\cM_d=\{m\in
+\mathbb Z_{\ge0}^{V}:|m|=d\}$ let
+\[
+ \chi(m)=\sum_{x=(s,t)}m_x(s,t,s^2,t^2,st)\in\F^5,\qquad
+ \cB_d=\{(m,n)\in\cM_d^2:\chi(m)=\chi(n)\}.
+\]
+Consider $Y_{mn}=\E[u^m\bar u^n]$ for $m,n\in\cM_{10}$.
+Conjugation makes these moments real, so $Y_{nm}=Y_{mn}$. Invariance
+under diagonal phases forces $Y_{mn}=0$ off $\cB_{10}$, since a differing
+character component gives a nontrivial phase. The set $\cB_{10}$ is
+preserved by affine relabeling because pullbacks preserve degree at most
+two and constant terms cancel at equal degrees.
+
+Let $o(m,n)$ be the orbit under simultaneous affine relabelings and
+interchange of $m,n$. Write $y_o$ for the common moment on this orbit.
+For a polynomial of bidegree $(10,10)$ with real coefficients, form a
+column by discarding terms outside $\cB_{10}$ and \emph{adding} coefficients
+within each orbit. The scalar product of the column with $y$ is then the
+expected value of the polynomial. In particular, each occurrence of a
+term contributes once, irrespective of the size of its orbit.
+
+In particular, if $B(u)=\sum b_{mn}u^m\bar u^n$ and $[B]$ denotes
+this column, then
+\[
+ [B]_o=\sum_{\substack{(m,n)\in\cB_{10}\\o(m,n)=o}} b_{mn},
+ \qquad [B]\tr y=\E B(u).
+\]
+We use bidegree $(10,10)$ so that squares of bidegree-$(5,5)$
+polynomials can be compared with $f$ after multiplication by $E^6$.
+This multiplication leaves every value on the unit sphere unchanged.
+
+\pagebreak[3]
+\section{Three coefficient columns}\label{sec:columns}
+
+Write $d_m=|m|!/\prod_x m_x!$ and $e_o$ for an orbit coordinate vector.
+The normalization column is
+\[
+ I=\sum_{m\in\cM_{10}} d_m e_{o(m,m)},\qquad I\tr y=\E[E(u)^{10}]=1.
+\]
+We next derive the column $H$ of $fE^6$. Use two factors of $u^*W_{a,b}u$
+and two of $u^*W_{a,b}^*u$. For unbarred indices $i,j,k,l\in V$ the phase
+is $\omega^{b\cdot(i+j-k-l+2a)}$, since
+$W_{a,b}^*e_k=\omega^{-b\cdot(k-a)}e_{k-a}$. Summing over $b$ cancels
+the $1/9$ in $f$ and selects exactly $a=i+j-k-l$. Let $m,n$ be the
+multiplicity vectors of
+\[
+ (i,j,k,l)\qquad\text{and}\qquad(i+a,j+a,k-a,l-a),
+\]
+respectively. To see that $\chi(m)=\chi(n)$, put $S=i+j+k+l$.
+The second list is the first reflected by $x\mapsto 2S-x$, up to
+permutation. Indeed, $2S-i=j+a$, with the other entries following in the same way.
+The reflected sum is $8S-S=S$ in $\F$. The change in the sum of $xx\tr$
+is $4(2S)(2S)\tr-2SS\tr-2SS\tr=12SS\tr=0$ over $\F$. Thus
+\begin{equation}\label{eq:H}
+ H=\sum_{i,j,k,l\in V}\ \sum_{t\in\cM_6}d_t e_{o(m+t,n+t)},\qquad
+ H\tr y=\E[f(u)E(u)^6]=f(z).
+\end{equation}
+The outer sum is over ordered quadruples. As a check, both $I$ and $H$
+have coefficient sum $9^{10}$.
+
+Finally, each supplied row $v_k\in\Z^{\cB_5}$ defines
+\[
+ S_k(u)=\sum_{(m,n)\in\cB_5} v_{k,mn} u^m\bar u^n,\qquad
+ C_k=\sum_{(m,n),(p,r)\in\cB_5}v_{k,mn}v_{k,pr}\,e_{o(m+r,n+p)} .
+\]
+The latter is the column of $|S_k|^2$, so
+\begin{equation}\label{eq:sq}
+ C_k\tr y=\E|S_k(u)|^2\ge0 .
+\end{equation}
+Swapping the two pairs interchanges the two resulting multisets. The
+verifier therefore uses one triangle and doubles its off-diagonal terms.
+
+\section{An integer relation on moments}\label{sec:fourier}
+
+For each orbit choose the representative specified in
+Section~\ref{sec:replay}. In its monomial, relabel all indices by one of
+the following four maps,
+\[
+ (s,t)\longmapsto(t,s),\qquad
+ (s,t)\longmapsto(s+bt,t)\quad(b\in\F),
+\]
+then substitute
+$u_{s,t}\mapsto 3^{-1/2}\sum_j\omega^{tj}u_{s,j}$, using the conjugate
+substitution for barred variables. All four preserve the expectation by Lemma~\ref{lem:group}.
+
+To construct one row of an integer matrix $A$, omit the normalization
+temporarily. In the expansion of the unbarred part record, for each output
+multiset, a triple $c$ of counts for exponents $0,1,2$ of $\omega$. Start
+with $(1,0,0)$ for the empty multiset. For a factor at $(s,t)$ and each
+$j\in\F$, increment the output multiplicity at $(s,j)$ and add $tj$ to the
+exponent modulo three. Sum counts for identical outputs.
+
+The barred side before conjugation gives triples $d$ in the same way. For a resulting
+pair of multisets in $\cB_{10}$ add to its orbit column the integer
+\begin{equation}\label{eq:fourier}
+ 2\operatorname{Re}\left[\left(\sum_i c_i\omega^i\right)
+                     \overline{\left(\sum_j d_j\omega^j\right)}\right]
+ =3c\tr d-\left(\sum_i c_i\right)\left(\sum_j d_j\right).
+\end{equation}
+This follows from $2\operatorname{Re}\omega^h=3\mathbf 1_{h=0}-1$.
+A triple with three equal entries represents zero and can be skipped.
+Sum these contributions over the four relabelings to obtain the row of $A$
+indexed by the starting orbit.
+
+\begin{lemma}\label{lem:fix}
+The moment vector of every unit input satisfies
+\[
+ Ay=Dy,\qquad D=8\cdot 3^{10}=472392 .
+\]
+\end{lemma}
+\begin{proof}
+All moments are real, so the real part in \eqref{eq:fourier} suffices.
+The missing normalization of twenty factors contributes $3^{-10}$.
+Each row evaluates four copies of the original moment, with a factor of
+two from \eqref{eq:fourier}. Restoring these factors proves the relation.
+\end{proof}
+
+\section{The certificate and the global bound}\label{sec:certificate}
+
+\begin{lemma}[Finite computation]\label{lem:cert}
+For the 378 rows in the ancillary data, the supplied integers $q,w_1,\ldots,
+w_{378}$ are strictly positive. With the columns and matrix above, set
+\[
+ r=q(81H-17I)-\sum_{k=1}^{378}w_k C_k.
+\]
+The residual satisfies the following identity in $\Z^{10328}$.
+\begin{equation}\label{eq:identity}
+ \big[18(A\tr)^2+3D A\tr-D^2\Id\big]r=0.
+\end{equation}
+\end{lemma}
+\begin{proof}[Verification]
+Using the ordering and files in Section~\ref{sec:replay}, the verifier
+reconstructs $I,H,C_k,A$ by the preceding formulas and checks positivity
+while reading the weights. It forms $r$ over the integers, sets
+$b=A\tr r$ and $c=A\tr b$, and tests $18c_i+3Db_i-D^2r_i=0$ at each
+index. All 10\,328 tests give zero. The only mathematical inputs to this
+computation are the rows $v_k$ and the list of integers $q,w_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Pair \eqref{eq:identity} with the moment vector of the chosen state. Using
+Lemma~\ref{lem:fix} twice gives
+\[
+ 0=r\tr(18A^2+3DA-D^2\Id)y=20D^2 r\tr y .
+\]
+Thus $r\tr y=0$. Substituting \eqref{eq:H}, \eqref{eq:sq} and $I\tr y=1$
+gives the promised identity
+\begin{equation}\label{eq:gap}
+ \boxed{\displaystyle
+ 81 f(z)-17=\sum_{k=1}^{378}\frac{w_k}{q}\,\E|S_k(u)|^2\ge0 .}
+\end{equation}
+The input $z$ was arbitrary. Proposition~\ref{prop:sharp} gives equality,
+and $-\ln$ is strictly decreasing on the positive reals.
+\end{proof}
+
+The argument needs only the action of $A$ on moments of actual states.
+There is no need to determine its spectrum or prove that the matrix in
+\eqref{eq:identity} is a multiple of a projection.
+
+\paragraph{Finding the certificate.}
+Equation~\eqref{eq:gap} gives a useful constraint on candidate squares.
+At any state attaining $17/81$, every term vanishes on its entire
+$G$-orbit, since all weights are positive and the uniform average has
+finite support. The search used the numerical nullspaces of moment blocks
+at the cubic-phase example to impose this constraint. Nonnegative least
+squares selected 378 terms. Integer kernel bases and lattice reduction
+provided coordinates for rounding them. A modular linear solve with
+rational reconstruction recovered positive weights. The final verification
+rebuilds each square from its integer coefficients and uses no numerical
+tolerance or rank assumption.
+
+\section{Reproducing the finite computation}\label{sec:replay}
+
+\paragraph{Ordering.}
+Represent field elements by $0,1,2$ and encode a multiset by
+$\sum_{s,t}m_{s,t}11^{3s+t}$. Sort by increasing code, and sort pairs
+lexicographically by their two codes. At degree ten traverse $\cB_{10}$
+in this order. Each first unassigned pair represents a new orbit. Assign
+all images under the $9(9-1)(9-3)=432$ affine maps and their transposes
+to that orbit. The table gives intermediate checks on the enumeration.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Object & Count\\
+\midrule
+Degree-ten multisets $\cM_{10}$ & 43\,758\\
+Matching ordered pairs $\cB_{10}$ & 7\,988\,904\\
+Orbits under affine maps and transpose & 10\,328\\
+Matching ordered pairs $\cB_5$ per square & 8\,487\\
+Nonzero entries of $A$ & 31\,942\,703\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Input files and replay.}
+The text file \texttt{squares.txt} contains 378 rows of 8\,487 signed
+decimal integers, ordered by $\cB_5$ within a row. The file \texttt{weights}
+contains $q$ followed by the corresponding 378 numerators, all hexadecimal.
+The denominator has 36\,312 bits. The
+\href{https://github.com/JadNasser1000/tree-labs-proofs/tree/main/two-qutrit-magic}{public proof package}
+includes the compressed rows, weights, verifier and Lean sources.
+On x86-64 Linux with GNU C++17, Bash, gzip, coreutils and GMP development
+libraries, run the following in \texttt{Exact}.
+\begin{small}
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+bash verify.sh
+\end{verbatim}
+\end{small}
+Both commands must succeed. The verifier reports that all 10\,328
+projected residuals vanish exactly.
+The verification with GNU C++ 14.2 took about 205 seconds and used
+roughly 1.3 GiB of memory on the test machine.
+
+\paragraph{Arithmetic bounds.}
+The largest single code is $10\cdot11^8=2143588810<2^{31}$ and pair
+codes are less than $11^{18}<2^{63}$. Digit sums never exceed ten.
+Multinomial coefficients are at most $10!$, and even
+$864(10!)^2<2^{63}$. Both objective columns are nonnegative and sum to
+$9^{10}$. Fourier triples sum to at most $3^{10}$, and each row of $A$
+has absolute sum at most $8\cdot3^{20}$ before cancellation.
+
+\pagebreak[3]
+The verifier checks $\|v_k\|_1<2^{63}$ before multiplication, so the sum of
+absolute products in one square is below $2^{126}$. It uses signed 128-bit
+square accumulators, signed 64-bit Fourier entries and arbitrary-precision
+GMP integers for $r$ and both transpose products. Compilation with disabled
+assertions is rejected.
+
+\paragraph{Additional checks.}
+A second construction using reflected multisets, multinomial coefficients
+and arithmetic in $\Z[\omega]$ agreed on both objectives and all
+$106\,667\,584$ entries of $A$. Full ordered multiplication reproduced
+all $3\,903\,984$ entries of the square columns. A separate calculation
+in $\Z[\zeta]$ checked the overlap profile and the vanishing of the squares
+at both $z$ of Proposition~\ref{prop:sharp} and the state $z'$ with twice
+the phase exponent. Indeed $P(s,t)\equiv s\bmod 3$, so
+$z'_{s,t}=\omega^s\overline{z_{s,t}}$.
+
+\paragraph{Formal verification and trust.}
+The Lean~4.24.0 development proves the unrestricted inequality
+(\texttt{qutrit\_bound}) and both attained extrema
+(\texttt{qutrit\_minimum}, \texttt{qutrit\_maximum}) in
+\texttt{Native/Final.lean}. The sum over the 81 operators is unchanged
+by the phase from interchanging $X$ and $Z$ or by negating a label.
+The supplement checks the convention above directly in
+\texttt{ConventionReview.lean}.
+
+The theorem \texttt{Q6.sound} derives the bound from explicit finite
+checks using only Lean's standard axioms. Lean verifies the assignments,
+all 378 square expansions and the weighted integer identity with
+\href{https://github.com/leanprover/lean4/blob/v4.24.0/src/Init/Tactics.lean}{\texttt{native\_decide}}.
+This adds the Lean compiler to the trusted components
+(\texttt{Lean.ofReduceBool} and \texttt{Lean.trustCompiler}).
+No certificate hypothesis remains in the final theorem. The separate
+C++ verifier is not a dependency of the Lean proof.
+
+\section*{Use of AI tools}
+OpenAI Codex was used under the author's direction for the certificate
+search, mathematical derivation, verifier and Lean code, computational
+cross-checks, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{leone}
+L.~Leone, S.~F.~E.~Oliviero and A.~Hamma,
+\emph{Stabilizer R\'enyi entropy},
+\href{https://doi.org/10.1103/PhysRevLett.128.050402}{Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022)}.
+
+\bibitem{knipfer}
+M.~Knipfer, A.~Roman, K.~Matcheva and K.~T.~Matchev,
+\emph{Analytical landscape of maximal magic for two-qutrit states and beyond},
+\href{https://arxiv.org/abs/2607.07197v1}{arXiv:2607.07197v1} (2026),
+especially Eq.~(59) and Appendix~A.
+
+\bibitem{xiang}
+C.~Xiang,
+\emph{Zero-float exact rational bounds and a universal degree-8 sum-of-squares
+barrier for bipartite qudit stabilizer R\'enyi-2 entropy},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25008375}{doi:10.5281/zenodo.25008375}.
+
+\bibitem{damski}
+B.~S.~Damski, R.~Bistro\'n, D.~Ponterio, J.~Czartowski and K.~\.Zyczkowski,
+\emph{Product Weyl--Heisenberg covariant mutually unbiased bases and
+extremal non-stabilizerness},
+\href{https://arxiv.org/abs/2603.15550v2}{arXiv:2603.15550v2} (2026).
+
+\bibitem{ma}
+M.~Ma, \emph{Projective Hessian spectra and local optimality of cubic-phase
+magic states}, \href{https://github.com/giugame/cubic-phase-magic-hessian/tree/3e6a18cdb094687ea8cd400f7451eb6c290ff154}{manuscript and code, GitHub revision 3e6a18c} (2026).
+\bibitem{donahue}
+A.~S.~Donahue, \emph{Characteristic-three Alltop certificates},
+\href{https://github.com/0thernes/weyl-magic-obstruction-frontier/blob/0f1371599728eab1ced985fd5fba637231c2d9f2/lean/WeylMagic/Char3AlltopAndQGT.lean}{Lean source, GitHub revision 0f13715} (2026),
+theorem \texttt{char3\_alltop\_n1\_n2\_n3\_exact}.
+\end{thebibliography}
+\end{document}

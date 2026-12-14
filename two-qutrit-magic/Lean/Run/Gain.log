@@ -1,0 +1,7 @@
+'R3.Magic.qutrit_entropy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R3.Magic.gain_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R3.Magic.magic_gain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.664s
+user	0m4.410s
+sys	0m0.586s

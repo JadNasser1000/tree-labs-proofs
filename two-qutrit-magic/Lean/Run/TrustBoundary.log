@@ -1,0 +1,6 @@
+'TrustBoundary.same_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrustBoundary.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrustBoundary.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrustBoundary.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrustBoundary.counterexample_forces_failed_check' depends on axioms: [propext, Classical.choice, Quot.sound]

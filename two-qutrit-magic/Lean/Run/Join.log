@@ -1,0 +1,5 @@
+'Q6.join_checks' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+real	0m3.899s
+user	0m3.103s
+sys	0m0.828s

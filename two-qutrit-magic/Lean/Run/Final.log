@@ -1,0 +1,35 @@
+def R3.Magic.QutritClaim : Prop :=
+∀ (f : State), energy f = 1 → 17 / 81 ≤ purity f
+R3.Magic.qutrit_bound : QutritClaim
+R3.Magic.qutrit_minimum : IsLeast {x | ∃ z, energy z = 1 ∧ purity z = x} (17 / 81)
+R3.Magic.qutrit_maximum : IsGreatest allValues (Real.log (81 / 17))
+R3.Magic.exact_comparison :
+  IsGreatest allValues (Real.log (81 / 17)) ∧
+    IsGreatest separableValues (Real.log 4) ∧
+      1261 / 100 < 100 * (Real.log (81 / 17) / Real.log 4 - 1) ∧
+        100 * (Real.log (81 / 17) / Real.log 4 - 1) < 1262 / 100
+'Q6.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R3.Magic.qutrit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.qutrit_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.qutrit_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'R3.Magic.exact_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m15.670s
+user	0m9.061s
+sys	0m2.681s

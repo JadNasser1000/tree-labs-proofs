@@ -1,0 +1,6 @@
+'R3.Magic.product_magic_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R3.Magic.entanglement_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.564s
+user	0m3.088s
+sys	0m0.569s

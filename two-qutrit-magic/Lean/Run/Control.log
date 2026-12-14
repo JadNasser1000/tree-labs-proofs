@@ -1,0 +1,5 @@
+'Q6.bad_column_rejected' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+real	0m9.460s
+user	0m9.019s
+sys	0m0.443s

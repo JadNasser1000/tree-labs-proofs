@@ -1,0 +1,5 @@
+'Q6.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.176s
+user	0m3.572s
+sys	0m0.697s
